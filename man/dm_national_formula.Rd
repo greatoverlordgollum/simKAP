@@ -2,7 +2,7 @@
 % Please edit documentation in R/selection0.R
 \name{dm_national_formula}
 \alias{dm_national_formula}
-\title{selection}
+\title{National Formula Selection}
 \usage{
 dm_national_formula(
   recip_matrix = NULL,
@@ -22,45 +22,50 @@ dm_national_formula(
 )
 }
 \arguments{
-\item{recip_matrix}{a data.frame with recipient features, this is the input recipient matrix}
+\item{recip_matrix}{A \code{data.frame} with recipient features; this is the input recipient matrix.}
 
-\item{donor_matrix}{a data.frame with donor features, this is the input donor matrix}
+\item{donor_matrix}{A \code{data.frame} with donor features; this is the input donor matrix.}
 
-\item{allocation_score}{a vector, this is the score for each pair}
+\item{allocation_score}{A vector; this is the score for each pair.}
 
-\item{HLA}{a matrix, this is the calculated HLA mismatching counts matrix}
+\item{HLA}{A matrix; this is the calculated HLA mismatching counts matrix.}
 
-\item{graft_number}{a numerical value, this is the graft number}
+\item{graft_number}{A numerical value; this is the graft number.}
 
-\item{parameter_a}{an interger hyperparameter to tune}
+\item{parameter_a}{An integer hyperparameter to tune.}
 
-\item{parameter_b}{an interger hyperparameter to tune}
+\item{parameter_b}{An integer hyperparameter to tune.}
 
-\item{parameter_c}{an interger hyperparameter to tune}
+\item{parameter_c}{An integer hyperparameter to tune.}
 
-\item{quality}{a boolean value, TRUE/FALSE, quality measure indicator}
+\item{quality}{A boolean value (\code{TRUE}/\code{FALSE}); quality measure indicator.}
 
-\item{age}{a boolean value, TRUE/FALSE, age indicator}
+\item{age}{A boolean value (\code{TRUE}/\code{FALSE}); age indicator.}
 
-\item{state}{a boolean value, TRUE/FALSE, state indicator}
+\item{state}{A boolean value (\code{TRUE}/\code{FALSE}); state indicator.}
 
-\item{bloodgroup}{a boolean value, TRUE/FALSE, blood group indicator}
+\item{bloodgroup}{A boolean value (\code{TRUE}/\code{FALSE}); blood group indicator.}
 
-\item{accept_prob}{a numerical value between 0 and 1, which is a user defined minimum acceptence probability, then for different recipient, we randomly sample from this value to 1, the default value is NULL, which means we give an accept rate based on HLA matchability}
+\item{accept_prob}{A numerical value between 0 and 1; user-defined minimum acceptance probability, randomly sampled from this value to 1 across recipients. Defaults to \code{NULL}, which sets an acceptance rate based on HLA matchability.}
 
-\item{yearly_scale}{a vector representing yearly scale, this allows the user to define different accpetence rate for different years}
+\item{yearly_scale}{A vector representing yearly scale; allows the user to define different acceptance rates for different years.}
 }
 \value{
-a data.frame with matched recipient
+A \code{data.frame} with matched recipients.
 }
 \description{
-this is the sdm1
+Shared decision-making selection function for national allocation using formula-based acceptance.
 }
 \examples{
 data("newdata", package = "simKAP")
-HLA_matrix <- hla_match(raw_recip_matrix_subset, raw_donor_matrix[1,])
+HLA_matrix <- hla_match(raw_recip_matrix_subset, raw_donor_matrix[1, ])
 
-selected <- dm_national_formula(raw_recip_matrix_subset,raw_donor_matrix[1,],
-allocation_score=allocation_national(raw_recip_matrix_subset,raw_donor_matrix[1,],HLA_matrix),
-HLA_matrix,1,1,1,1,TRUE,TRUE,TRUE,TRUE,accept_prob = NULL, yearly_scale=rep(1, 100));
+selected <- dm_national_formula(raw_recip_matrix_subset,
+                                raw_donor_matrix[1, ],
+                                allocation_score = allocation_national(raw_recip_matrix_subset, raw_donor_matrix[1, ], HLA_matrix),
+                                HLA_matrix,
+                                1, 1, 1, 1,
+                                TRUE, TRUE, TRUE, TRUE,
+                                accept_prob = NULL,
+                                yearly_scale = rep(1, 100))
 }

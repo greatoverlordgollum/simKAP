@@ -1,17 +1,16 @@
 
-#' allocation_national
+#' National Allocation Algorithm (Pre-2021)
 #'
-#' this is the Australia current national allocation algorithm
-#' @param recip_matrix a data.frame with recipient features, this is the input recipient matrix
-#' @param donor_matrix a data.frame with donor features,this is the input donor matrix
-#' @param HLA a matrix, this is the calculated HLA mismatching counts matrix
-#' @return a matrix contains allo_score, which is the alocation score for each new pair
+#' The national allocation algorithm used in Australia prior to May 2021.
+#' @param recip_matrix A `data.frame` with recipient features; this is the input recipient matrix.
+#' @param donor_matrix A `data.frame` with donor features; this is the input donor matrix.
+#' @param HLA A matrix; this is the calculated HLA mismatching counts matrix.
+#' @return A matrix containing `allo_score`, which is the allocation score for each new pair.
 #'
 #' @examples
 #' data("rawdata", package = "simKAP")
 #'
-#'
-#' allocation_score <- allocation_national(rawdata,rawdata,rawdata);
+#' allocation_score <- allocation_national(rawdata, rawdata, rawdata)
 #' @export
 
 

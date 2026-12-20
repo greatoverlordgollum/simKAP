@@ -2,7 +2,7 @@
 % Please edit documentation in R/simulation.R
 \name{run_simulation}
 \alias{run_simulation}
-\title{simulation function}
+\title{Simulation Function}
 \usage{
 run_simulation(
   recip_matrix,
@@ -35,76 +35,85 @@ run_simulation(
 )
 }
 \arguments{
-\item{recip_matrix}{a matrix, indicating the recipient matrix}
+\item{recip_matrix}{A matrix; it lists all recipients.}
 
-\item{donor_matrix}{a matrix, indicating the donor matrix}
+\item{donor_matrix}{A matrix; it lists all donors.}
 
-\item{algorithm_FUN}{a function, this is the allocation algorithm}
+\item{algorithm_FUN}{A function; it selects the allocation algorithm to be used in the current simulation run.}
 
-\item{eligible_FUN}{a function, this is the eligible recipient pool function}
+\item{eligible_FUN}{A function; this is the eligible recipient pool function.}
 
-\item{matching_FUN}{a function, this is the selection function}
+\item{matching_FUN}{A function; this is the selection function.}
 
-\item{waitlist_FUN}{a function,this is the waiting list function}
+\item{waitlist_FUN}{A function; this is the waiting list function.}
 
-\item{national_algorithm_threshold}{an integer value, gives the threshold number to run national-state algorithm}
+\item{national_algorithm_threshold}{An integer value; this is the number of points at which allocation switches between the national system and state-level matching.}
 
-\item{state_algorithm}{a boolean value, TRUE/FALSE, whether to have state algorithm or not}
+\item{state_algorithm}{A boolean value (\code{TRUE}/\code{FALSE}); it governs whether the state-based algorithms are used in the simulation or not.}
 
-\item{state_algorithm_FUN}{a function, state algorithm function}
+\item{state_algorithm_FUN}{A function; this refers to the state algorithm functions.}
 
-\item{state_eligible_FUN}{a function, state eligible function}
+\item{state_eligible_FUN}{A function; this indicates if an individual is eligible for state-based allocation.}
 
-\item{state_matching_FUN}{a function, state matching function}
+\item{state_matching_FUN}{A function; this is the state matching function.}
 
-\item{resampleN}{an integer value, number of simulation results}
+\item{resampleN}{An integer value; this is the number of simulation results.}
 
-\item{num_donor}{an integer value, number of donor}
+\item{num_donor}{An integer value; this is the number of donors to be used in the simulation run.}
 
-\item{num_recip}{an integer value, number of recipients}
+\item{num_recip}{An integer value; this is the number of recipients to be used in the simulation run.}
 
-\item{is_parallel}{a boolean value, TRUE/FALSE, to run paralel or not}
+\item{is_parallel}{A boolean value (\code{TRUE}/\code{FALSE}); this controls if simKAP runs on a single CPU core or in parallel across multiple CPU cores.}
 
-\item{ncores}{an integer value, number of cores}
+\item{ncores}{An integer value; this is the number of cores simKAP will run across if in parallel mode.}
 
-\item{verbose}{a boolean value, TRUE/FALSE, verbose indicator}
+\item{verbose}{A boolean value (\code{TRUE}/\code{FALSE}); this indicates whether simKAP runs in verbose mode or not.}
 
-\item{waitlist_arg}{a list,arguments for the wl}
+\item{waitlist_arg}{A list; this passes arguments for the waitlist function.}
 
-\item{eligible_arg}{a list,arguments for the eligible pool}
+\item{eligible_arg}{A list; this passes arguments for the eligible pool at the national level.}
 
-\item{state_eligible_arg}{a list,arguments for the state eligible pool}
+\item{state_eligible_arg}{A list; this passes arguments for the eligible pool at the state level.}
 
-\item{matching_arg}{a list,arguments for matching functions}
+\item{matching_arg}{A list; this passes arguments for the matching functions at the national level.}
 
-\item{state_matching_arg}{a list,arguments for state matching functions}
+\item{state_matching_arg}{A list; this passes arguments for the matching functions at the state level.}
 
-\item{state_balance}{a boolean value, TRUE/FALSE, state balance adjustment indicator}
+\item{state_balance}{A boolean value (\code{TRUE}/\code{FALSE}); this indicates whether the state balance mechanism is used.}
 
-\item{dynamic_waitlist}{a boolean value, TRUE/FALSE, whether to have dynamic wl or not}
+\item{dynamic_waitlist}{A boolean value (\code{TRUE}/\code{FALSE}); it determines if the dynamic wait list is used.}
 
-\item{National_II}{a boolean value, TRUE/FALSE, national algorithm round two indicator}
+\item{National_II}{A boolean value (\code{TRUE}/\code{FALSE}); this indicates if the round 2 national algorithm is used.}
 }
 \value{
-a list with 2 objects, a data.frame with matched recipient and donor features, another data.frame with the discarded kidneys if any
+A list with 2 objects, a \code{data.frame} with matched recipient and donor features, and if there are any, another \code{data.frame} with the discarded kidneys.
 }
 \description{
-this is the simulation function
+This is the main simulation runner, orchestrating donor and recipient matrices, the allocation algorithm, the waitlisting function, and shared decision making to simulate the acceptance of offers.
 }
 \examples{
 data("newdata", package = "simKAP")
 
 
-simulation_result <-run_simulation(raw_recip_matrix_subset, raw_donor_matrix,
-algorithm_FUN = allocation_national,eligible_FUN = selection_default,
-matching_FUN = dm_national_formula,waitlist_FUN = dynamic_waitlist,
-state_algorithm = TRUE,national_algorithm_threshold = 54000000,
-state_algorithm_FUN = australia_state_algorithm,
-state_eligible_FUN = australia_state_selection,
-state_matching_FUN = dm_state_formula,eligible_arg = list(AB_priority = TRUE),
-resampleN = 1,
- waitlist_arg = list(waitlist_Risk = TRUE,rate_in = 0.70,rate_out = 0.40),,
-verbose = FALSE,num_donor = 800,num_recip = 300,
-state_balance = TRUE,dynamic_waitlist = TRUE, National_II = TRUE);
+simulation_result <- run_simulation(raw_recip_matrix_subset,
+                                  raw_donor_matrix,
+                                  algorithm_FUN = allocation_national,
+                                  eligible_FUN = selection_default,
+                                  matching_FUN = dm_national_formula,
+                                  waitlist_FUN = dynamic_waitlist,
+                                  state_algorithm = TRUE,
+                                  national_algorithm_threshold = 54000000,
+                                  state_algorithm_FUN = australia_state_algorithm,
+                                  state_eligible_FUN = australia_state_selection,
+                                  state_matching_FUN = dm_state_formula,
+                                  eligible_arg = list(AB_priority = TRUE),
+                                  resampleN = 1,
+                                  waitlist_arg = list(waitlist_Risk = TRUE, rate_in = 0.70, rate_out = 0.40),
+                                  verbose = FALSE,
+                                  num_donor = 800,
+                                  num_recip = 300,
+                                  state_balance = TRUE,
+                                  dynamic_waitlist = TRUE,
+                                  National_II = TRUE)
 
 }

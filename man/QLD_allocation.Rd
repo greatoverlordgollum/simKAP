@@ -2,26 +2,25 @@
 % Please edit documentation in R/state_algorithm0.R
 \name{QLD_allocation}
 \alias{QLD_allocation}
-\title{state algorithm QLD}
+\title{QLD State Allocation Algorithm}
 \usage{
 QLD_allocation(recip_matrix, donor_matrix, HLA)
 }
 \arguments{
-\item{recip_matrix}{a data.frame with recipient features, this is the input recipient matrix}
+\item{recip_matrix}{A \code{data.frame} with recipient features; this is the input recipient matrix.}
 
-\item{donor_matrix}{a data.frame with donor features,this is the input donor matrix}
+\item{donor_matrix}{A \code{data.frame} with donor features; this is the input donor matrix.}
 
-\item{HLA}{a matrix, this is the calculated HLA mismatching counts matrix}
+\item{HLA}{A matrix; this is the calculated HLA mismatching counts matrix.}
 }
 \value{
-a matrix contains allo_score, which is the alocation score for each new pair
+A matrix containing \code{allo_score}, which is the allocation score for each new pair.
 }
 \description{
-this is the Australia current state allocation algorithm
+The state-level kidney allocation algorithm used in Queensland.
 }
 \examples{
 data("rawdata", package = "simKAP")
 
-
-state_score <- QLD_allocation(rawdata,rawdata,rawdata);
+state_score <- QLD_allocation(rawdata, rawdata, rawdata)
 }

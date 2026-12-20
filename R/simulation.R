@@ -1,52 +1,61 @@
-#' simulation function
+#' Simulation Function
 #'
-#' this is the simulation function
-#' @param recip_matrix a matrix, indicating the recipient matrix
-#' @param donor_matrix a matrix, indicating the donor matrix
-#' @param algorithm_FUN a function, this is the allocation algorithm
-#' @param eligible_FUN a function, this is the eligible recipient pool function
-#' @param matching_FUN a function, this is the selection function
-#' @param waitlist_FUN a function,this is the waiting list function
-#' @param national_algorithm_threshold an integer value, gives the threshold number to run national-state algorithm
-#' @param state_algorithm a boolean value, TRUE/FALSE, whether to have state algorithm or not
-#' @param state_algorithm_FUN a function, state algorithm function
-#' @param state_eligible_FUN a function, state eligible function
-#' @param state_matching_FUN a function, state matching function
-#' @param resampleN an integer value, number of simulation results
-#' @param num_donor an integer value, number of donor
-#' @param num_recip an integer value, number of recipients
-#' @param is_parallel a boolean value, TRUE/FALSE, to run paralel or not
-#' @param ncores an integer value, number of cores
-#' @param verbose a boolean value, TRUE/FALSE, verbose indicator
-#' @param waitlist_arg a list,arguments for the wl
-#' @param eligible_arg a list,arguments for the eligible pool
-#' @param state_eligible_arg a list,arguments for the state eligible pool
-#' @param matching_arg a list,arguments for matching functions
-#' @param state_matching_arg a list,arguments for state matching functions
-#' @param state_balance a boolean value, TRUE/FALSE, state balance adjustment indicator
-#' @param dynamic_waitlist a boolean value, TRUE/FALSE, whether to have dynamic wl or not
-#' @param National_II a boolean value, TRUE/FALSE, national algorithm round two indicator
-#'
-#'
+#' This is the main simulation runner, orchestrating donor and recipient matrices, the allocation algorithm, the waitlisting function, and shared decision making to simulate the acceptance of offers.
+#' @param recip_matrix A matrix; it lists all recipients.
+#' @param donor_matrix A matrix; it lists all donors.
+#' @param algorithm_FUN A function; it selects the allocation algorithm to be used in the current simulation run.
+#' @param eligible_FUN A function; this is the eligible recipient pool function.
+#' @param matching_FUN A function; this is the selection function.
+#' @param waitlist_FUN A function; this is the waiting list function.
+#' @param national_algorithm_threshold An integer value; this is the number of points at which allocation switches between the national system and state-level matching.
+#' @param state_algorithm A boolean value (`TRUE`/`FALSE`); it governs whether the state-based algorithms are used in the simulation or not.
+#' @param state_algorithm_FUN A function; this refers to the state algorithm functions.
+#' @param state_eligible_FUN A function; this indicates if an individual is eligible for state-based allocation.
+#' @param state_matching_FUN A function; this is the state matching function.
+#' @param resampleN An integer value; this is the number of simulation results.
+#' @param num_donor An integer value; this is the number of donors to be used in the simulation run.
+#' @param num_recip An integer value; this is the number of recipients to be used in the simulation run.
+#' @param is_parallel A boolean value (`TRUE`/`FALSE`); this controls if simKAP runs on a single CPU core or in parallel across multiple CPU cores.
+#' @param ncores An integer value; this is the number of cores simKAP will run across if in parallel mode.
+#' @param verbose A boolean value (`TRUE`/`FALSE`); this indicates whether simKAP runs in verbose mode or not.
+#' @param waitlist_arg A list; this passes arguments for the waitlist function.
+#' @param eligible_arg A list; this passes arguments for the eligible pool at the national level.
+#' @param state_eligible_arg A list; this passes arguments for the eligible pool at the state level.
+#' @param matching_arg A list; this passes arguments for the matching functions at the national level.
+#' @param state_matching_arg A list; this passes arguments for the matching functions at the state level.
+#' @param state_balance A boolean value (`TRUE`/`FALSE`); this indicates whether the state balance mechanism is used.
+#' @param dynamic_waitlist A boolean value (`TRUE`/`FALSE`); it determines if the dynamic wait list is used.
+#' @param National_II A boolean value (`TRUE`/`FALSE`); this indicates if the round 2 national algorithm is used.
 #'
 #'
-#' @return a list with 2 objects, a data.frame with matched recipient and donor features, another data.frame with the discarded kidneys if any
+#'
+#'
+#' @return A list with 2 objects, a `data.frame` with matched recipient and donor features, and if there are any, another `data.frame` with the discarded kidneys.
 #'
 #' @examples
 #' data("newdata", package = "simKAP")
 #'
 #'
-#'simulation_result <-run_simulation(raw_recip_matrix_subset, raw_donor_matrix,
-#'algorithm_FUN = allocation_national,eligible_FUN = selection_default,
-#'matching_FUN = dm_national_formula,waitlist_FUN = dynamic_waitlist,
-#'state_algorithm = TRUE,national_algorithm_threshold = 54000000,
-#'state_algorithm_FUN = australia_state_algorithm,
-#'state_eligible_FUN = australia_state_selection,
-#'state_matching_FUN = dm_state_formula,eligible_arg = list(AB_priority = TRUE),
-#'resampleN = 1,
-#'  waitlist_arg = list(waitlist_Risk = TRUE,rate_in = 0.70,rate_out = 0.40),,
-#'verbose = FALSE,num_donor = 800,num_recip = 300,
-#'state_balance = TRUE,dynamic_waitlist = TRUE, National_II = TRUE);
+#'simulation_result <- run_simulation(raw_recip_matrix_subset,
+#'                                   raw_donor_matrix,
+#'                                   algorithm_FUN = allocation_national,
+#'                                   eligible_FUN = selection_default,
+#'                                   matching_FUN = dm_national_formula,
+#'                                   waitlist_FUN = dynamic_waitlist,
+#'                                   state_algorithm = TRUE,
+#'                                   national_algorithm_threshold = 54000000,
+#'                                   state_algorithm_FUN = australia_state_algorithm,
+#'                                   state_eligible_FUN = australia_state_selection,
+#'                                   state_matching_FUN = dm_state_formula,
+#'                                   eligible_arg = list(AB_priority = TRUE),
+#'                                   resampleN = 1,
+#'                                   waitlist_arg = list(waitlist_Risk = TRUE, rate_in = 0.70, rate_out = 0.40),
+#'                                   verbose = FALSE,
+#'                                   num_donor = 800,
+#'                                   num_recip = 300,
+#'                                   state_balance = TRUE,
+#'                                   dynamic_waitlist = TRUE,
+#'                                   National_II = TRUE)
 #'
 #' @importFrom parallel makeCluster
 #' @importFrom doSNOW registerDoSNOW
@@ -62,8 +71,11 @@
 # if a kidney can not be matched with the same blood group
 # Need to think of a way to generalise this
 
-run_simulation <- function(recip_matrix, donor_matrix,
-                           algorithm_FUN, eligible_FUN, matching_FUN,
+run_simulation <- function(recip_matrix,
+                           donor_matrix,
+                           algorithm_FUN,
+                           eligible_FUN,
+                           matching_FUN,
                            waitlist_FUN,
                            national_algorithm_threshold = 54000000,
                            state_algorithm = TRUE,

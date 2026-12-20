@@ -1,17 +1,19 @@
-#' blood group match
+#' Blood Group Matching
 #'
-#' this is the blood group match function
-#' @param donor_bl a character value,this is the donor blood group
-#' @param recipient_bl a character value,this is the irecipient blood group
-#' @param strict_match a boolean value, TRUE/FALSE, this is the strict match indicator
-#' @param AB_priority a boolean value, TRUE/FALSE, this is the AB priority indicator
-#' @return a data.frame with matched recipient and donor
+#' The blood group matching function.
+#' @param donor_bl A character value; this is the donor blood group.
+#' @param recipient_bl A character value; this is the recipient blood group.
+#' @param strict_match A boolean value (`TRUE`/`FALSE`); this is the strict match indicator.
+#' @param AB_priority A boolean value (`TRUE`/`FALSE`); this is the AB priority indicator.
+#' @return A `data.frame` with matched recipient and donor.
 #'
 #' @examples
 #' data("rawdata", package = "simKAP")
 #'
-#'
-#' blgmatch <- blood_group_match(rawdata$donor_blgroup,rawdata$recip_blgroup,TRUE,TRUE);
+#' blgmatch <- blood_group_match(rawdata$donor_blgroup,
+#'                               rawdata$recip_blgroup,
+#'                               TRUE,
+#'                               TRUE)
 #' @export
 
 

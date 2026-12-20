@@ -2,24 +2,24 @@
 % Please edit documentation in R/HLA.R
 \name{hla_match}
 \alias{hla_match}
-\title{HLA functions}
+\title{HLA Mismatch Calculation}
 \usage{
 hla_match(Rmatrix, Dvector)
 }
 \arguments{
-\item{Rmatrix}{a matrix, this is the recipient matrix}
+\item{Rmatrix}{A matrix; this is the recipient matrix.}
 
-\item{Dvector}{a matrix, this is the donor matrix}
+\item{Dvector}{a matrix; this is the donor matrix.}
 }
 \value{
-HLA mismatching matrix
+A matrix of HLA mismatches.
 }
 \description{
-this is the function for calculating HLA
+This function calculates HLA mismatches.
 }
 \examples{
 data("rawdata", package = "simKAP")
 
-HLA_matrix <- hla_match(rawdata, rawdata);
+HLA_matrix <- hla_match(rawdata, rawdata)
 
 }

@@ -1,18 +1,17 @@
 
-#' state algorithm overall
+#' Australian State Allocation Algorithm (Pre-2021)
 #'
-#' this is the Australia current state allocation algorithm
-#' @param recip_matrix a data.frame with recipient features, this is the input recipient matrix
-#' @param donor_matrix a data.frame with donor features,this is the input donor matrix
-#' @param HLA a matrix, this is the calculated HLA mismatching counts matrix
-#' @param state a categorical variable representing state names, specify which state
-#' @return a matrix contains allo_score, which is the alocation score for each new pair
+#' Dispatches to the current Australian state-level kidney allocation algorithm for the specified state.
+#' @param recip_matrix A `data.frame` with recipient features; this is the input recipient matrix.
+#' @param donor_matrix A `data.frame` with donor features; this is the input donor matrix.
+#' @param HLA A matrix; this is the calculated HLA mismatching counts matrix.
+#' @param state A character value representing the state name; specifies which state algorithm to run.
+#' @return A matrix containing `allo_score`, which is the allocation score for each new pair.
 #'
 #' @examples
 #' data("rawdata", package = "simKAP")
 #'
-#'
-#' state_score <- australia_state_algorithm(rawdata,rawdata,rawdata,"NSW");
+#' state_score <- australia_state_algorithm(rawdata, rawdata, rawdata, "NSW")
 #' @export
 #'
 #'
@@ -63,17 +62,20 @@ australia_state_algorithm <- function(recip_matrix,
 }
 
 
-#' Australia_state_selectionpool
+#' Australian State Selection Pool
 #'
-#' @param recip_matrix a data.frame with recipient features, this is the input recipient matrix
-#' @param donor_matrix a data.frame with recipient features, this is the input donor matrix
-#' @param whichdonor a categorical donor id, this is the incoming kidney from one donor
-#' @param bloodGroup_strict_match a boolean value, TRUE/FALSE, this is to define whether we want the strict match for bloodgroup or not
-#' @return a data.frame representing recipient pool under the state allocation tule
+#' Selects eligible recipients under the Australian state-level allocation rule.
+#' @param recip_matrix A `data.frame` with recipient features; this is the input recipient matrix.
+#' @param donor_matrix A `data.frame` with donor features; this is the input donor matrix.
+#' @param whichdonor A categorical donor ID; this is the incoming kidney from one donor.
+#' @param bloodGroup_strict_match A boolean value (`TRUE`/`FALSE`); defines whether strict matching for blood group is required.
+#' @return A `data.frame` representing the eligible recipient pool under the state allocation rule.
 #' @examples
 #' data("rawdata", package = "simKAP")
-#' state_pool <- australia_state_selection(rawdata,rawdata,"D948826",
-#' bloodGroup_strict_match = TRUE);
+#' state_pool <- australia_state_selection(rawdata,
+#'                                         rawdata,
+#'                                         "D948826",
+#'                                         bloodGroup_strict_match = TRUE)
 #' @export
 
 
@@ -119,19 +121,18 @@ australia_state_selection <- function(recip_matrix,
 
 
 
-#' state algorithm NSWACT
+#' NSW/ACT State Allocation Algorithm
 #'
-#' this is the Australia current state allocation algorithm
-#' @param recip_matrix a data.frame with recipient features, this is the input recipient matrix
-#' @param donor_matrix a data.frame with donor features,this is the input donor matrix
-#' @param HLA a matrix, this is the calculated HLA mismatching counts matrix
-#' @return a matrix contains allo_score, which is the alocation score for each new pair
+#' The state-level kidney allocation algorithm used in New South Wales and the Australian Capital Territory.
+#' @param recip_matrix A `data.frame` with recipient features; this is the input recipient matrix.
+#' @param donor_matrix A `data.frame` with donor features; this is the input donor matrix.
+#' @param HLA A matrix; this is the calculated HLA mismatching counts matrix.
+#' @return A matrix containing `allo_score`, which is the allocation score for each new pair.
 #'
 #' @examples
 #' data("rawdata", package = "simKAP")
 #'
-#'
-#' state_score <- NSWACT_allocation(rawdata,rawdata,rawdata);
+#' state_score <- NSWACT_allocation(rawdata, rawdata, rawdata)
 #' @export
 
 
@@ -211,19 +212,18 @@ NSWACT_allocation <- function(recip_matrix,
 
 
 
-#' state algorithm QLD
+#' QLD State Allocation Algorithm
 #'
-#' this is the Australia current state allocation algorithm
-#' @param recip_matrix a data.frame with recipient features, this is the input recipient matrix
-#' @param donor_matrix a data.frame with donor features,this is the input donor matrix
-#' @param HLA a matrix, this is the calculated HLA mismatching counts matrix
-#' @return a matrix contains allo_score, which is the alocation score for each new pair
+#' The state-level kidney allocation algorithm used in Queensland.
+#' @param recip_matrix A `data.frame` with recipient features; this is the input recipient matrix.
+#' @param donor_matrix A `data.frame` with donor features; this is the input donor matrix.
+#' @param HLA A matrix; this is the calculated HLA mismatching counts matrix.
+#' @return A matrix containing `allo_score`, which is the allocation score for each new pair.
 #'
 #' @examples
 #' data("rawdata", package = "simKAP")
 #'
-#'
-#' state_score <- QLD_allocation(rawdata,rawdata,rawdata);
+#' state_score <- QLD_allocation(rawdata, rawdata, rawdata)
 #' @export
 
 
@@ -278,19 +278,18 @@ QLD_allocation <- function(recip_matrix,
 
 
 
-#' state algorithm SA
+#' SA State Allocation Algorithm
 #'
-#' this is the Australia current state allocation algorithm
-#' @param recip_matrix a data.frame with recipient features, this is the input recipient matrix
-#' @param donor_matrix a data.frame with donor features,this is the input donor matrix
-#' @param HLA a matrix, this is the calculated HLA mismatching counts matrix
-#' @return a matrix contains allo_score, which is the alocation score for each new pair
+#' The state-level kidney allocation algorithm used in South Australia.
+#' @param recip_matrix A `data.frame` with recipient features; this is the input recipient matrix.
+#' @param donor_matrix A `data.frame` with donor features; this is the input donor matrix.
+#' @param HLA A matrix; this is the calculated HLA mismatching counts matrix.
+#' @return A matrix containing `allo_score`, which is the allocation score for each new pair.
 #'
 #' @examples
 #' data("rawdata", package = "simKAP")
 #'
-#'
-#' state_score <- SA_allocation(rawdata,rawdata,rawdata);
+#' state_score <- SA_allocation(rawdata, rawdata, rawdata)
 #' @export
 #'
 #'
@@ -338,19 +337,18 @@ SA_allocation <- function(recip_matrix,
 
 
 
-#' state algorithm VICTAS
+#' VIC/TAS State Allocation Algorithm
 #'
-#' this is the Australia current state allocation algorithm
-#' @param recip_matrix a data.frame with recipient features, this is the input recipient matrix
-#' @param donor_matrix a data.frame with donor features,this is the input donor matrix
-#' @param HLA a matrix, this is the calculated HLA mismatching counts matrix
-#' @return a matrix contains allo_score, which is the alocation score for each new pair
+#' The state-level kidney allocation algorithm used in Victoria and Tasmania.
+#' @param recip_matrix A `data.frame` with recipient features; this is the input recipient matrix.
+#' @param donor_matrix A `data.frame` with donor features; this is the input donor matrix.
+#' @param HLA A matrix; this is the calculated HLA mismatching counts matrix.
+#' @return A matrix containing `allo_score`, which is the allocation score for each new pair.
 #'
 #' @examples
 #' data("rawdata", package = "simKAP")
 #'
-#'
-#' state_score <- VICTAS_allocation(rawdata,rawdata,rawdata);
+#' state_score <- VICTAS_allocation(rawdata, rawdata, rawdata)
 #' @export
 #'
 #'
@@ -395,19 +393,18 @@ VICTAS_allocation <- function(recip_matrix,
 
 
 
-#' state algorithm WA
+#' WA State Allocation Algorithm
 #'
-#' this is the Australia current state allocation algorithm
-#' @param recip_matrix a data.frame with recipient features, this is the input recipient matrix
-#' @param donor_matrix a data.frame with donor features,this is the input donor matrix
-#' @param HLA a matrix, this is the calculated HLA mismatching counts matrix
-#' @return a matrix contains allo_score, which is the alocation score for each new pair
+#' The state-level kidney allocation algorithm used in Western Australia.
+#' @param recip_matrix A `data.frame` with recipient features; this is the input recipient matrix.
+#' @param donor_matrix A `data.frame` with donor features; this is the input donor matrix.
+#' @param HLA A matrix; this is the calculated HLA mismatching counts matrix.
+#' @return A matrix containing `allo_score`, which is the allocation score for each new pair.
 #'
 #' @examples
 #' data("rawdata", package = "simKAP")
 #'
-#'
-#' state_score <- WA_allocation(rawdata,rawdata,rawdata);
+#' state_score <- WA_allocation(rawdata, rawdata, rawdata)
 #' @export
 #'
 #'
@@ -451,20 +448,20 @@ WA_allocation <- function(recip_matrix,
 
 
 
-#' state balance function
+#' State Balance Function
 #'
-#' this is the function to obtain the number of kidneys allocated to another state
-#' @param SimResults a data.frame, this is the current simulation results
-#' @param recip_matrix a data.frame, this is the recipient matrix
-#' @param donor_matrix a data.frame, this is the donor vector
+#' This function calculates the number of kidneys allocated to another state.
+#' @param SimResults A `data.frame`; this is the current simulation results.
+#' @param recip_matrix A `data.frame`; this is the recipient matrix.
+#' @param donor_matrix A `data.frame`; this is the donor vector or single-row matrix.
 #'
-#' @return a vector, which contains all the kidneys allocated to another state
+#' @return A vector containing all kidneys allocated to another state.
 #'
 #' @examples
 #' data("rawdata", package = "simKAP")
 #' data("newdata", package = "simKAP")
 #'
-#' state_balance <- state_balance(rawdata,raw_recip_matrix_subset,raw_donor_matrix[1,]);
+#' state_balance <- state_balance(rawdata, raw_recip_matrix_subset, raw_donor_matrix[1, ])
 #' @export
 #'
 #'

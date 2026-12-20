@@ -1,15 +1,15 @@
 
-#' HLA functions
+#' HLA Mismatch Calculation
 #'
-#' this is the function for calculating HLA
-#' @param Rmatrix a matrix, this is the recipient matrix
-#' @param Dvector a matrix, this is the donor matrix
-#' @return HLA mismatching matrix
+#' This function calculates HLA mismatches.
+#' @param Rmatrix A matrix; this is the recipient matrix.
+#' @param Dvector a matrix; this is the donor matrix.
+#' @return A matrix of HLA mismatches.
 #'
 #' @examples
 #' data("rawdata", package = "simKAP")
 #'
-#' HLA_matrix <- hla_match(rawdata, rawdata);
+#' HLA_matrix <- hla_match(rawdata, rawdata)
 #'
 #' @export
 

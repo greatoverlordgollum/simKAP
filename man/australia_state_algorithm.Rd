@@ -2,28 +2,27 @@
 % Please edit documentation in R/state_algorithm0.R
 \name{australia_state_algorithm}
 \alias{australia_state_algorithm}
-\title{state algorithm overall}
+\title{Australian State Allocation Algorithm (Pre-2021)}
 \usage{
 australia_state_algorithm(recip_matrix, donor_matrix, HLA, state = NULL)
 }
 \arguments{
-\item{recip_matrix}{a data.frame with recipient features, this is the input recipient matrix}
+\item{recip_matrix}{A \code{data.frame} with recipient features; this is the input recipient matrix.}
 
-\item{donor_matrix}{a data.frame with donor features,this is the input donor matrix}
+\item{donor_matrix}{A \code{data.frame} with donor features; this is the input donor matrix.}
 
-\item{HLA}{a matrix, this is the calculated HLA mismatching counts matrix}
+\item{HLA}{A matrix; this is the calculated HLA mismatching counts matrix.}
 
-\item{state}{a categorical variable representing state names, specify which state}
+\item{state}{A character value representing the state name; specifies which state algorithm to run.}
 }
 \value{
-a matrix contains allo_score, which is the alocation score for each new pair
+A matrix containing \code{allo_score}, which is the allocation score for each new pair.
 }
 \description{
-this is the Australia current state allocation algorithm
+Dispatches to the current Australian state-level kidney allocation algorithm for the specified state.
 }
 \examples{
 data("rawdata", package = "simKAP")
 
-
-state_score <- australia_state_algorithm(rawdata,rawdata,rawdata,"NSW");
+state_score <- australia_state_algorithm(rawdata, rawdata, rawdata, "NSW")
 }

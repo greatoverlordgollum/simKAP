@@ -1,17 +1,17 @@
-#' selection
+#' Selection Function
 #'
-#' this is the max selection function
-#' @param recip_matrix a data.frame with recipient features, this is the input recipient matrix
-#' @param donor_matrix a data.frame with donor features, this is the input donor matrix
-#' @param allocation_score a vector, this is the score for each pair
-#' @param HLA a matrix, this is the calculated HLA mismatching counts matrix
-#' @param graft_number a numerical value, this is the graft number
-#' @return a matrix contains allo_score, which is the alocation score for each new pair
+#' This is the maximum selection function.
+#' @param recip_matrix A `data.frame` with recipient features; this is the input recipient matrix.
+#' @param donor_matrix A `data.frame` with donor features; this is the input donor matrix.
+#' @param allocation_score A vector; this is the score for each pair.
+#' @param HLA A matrix; this is the calculated HLA mismatching counts matrix.
+#' @param graft_number A numerical value; this is the graft number.
+#' @return A matrix containing `allo_score`, which is the allocation score for each new pair.
 #'
 #' @examples
 #' data("rawdata", package = "simKAP")
-#' selected <- select_max(allocation_score=allocation_national(rawdata,rawdata,rawdata),
-#' graft_number = 1);
+#' selected <- select_max(allocation_score = allocation_national(rawdata, rawdata, rawdata),
+#'                        graft_number = 1)
 #' @export
 
 
@@ -42,35 +42,39 @@ select_max <- function(recip_matrix = NULL,
 
 
 
-#' selection
+#' National Choice Selection
 #'
-#' this is the sdm3
-#' @param recip_matrix a data.frame with recipient features, this is the input recipient matrix
-#' @param donor_matrix a data.frame with donor features, this is the input donor matrix
-#' @param allocation_score a vector, this is the score for each pair
-#' @param HLA a matrix, this is the calculated HLA mismatching counts matrix
-#' @param graft_number a numerical value, this is the graft number
-#' @param parameter_a an interger hyperparameter to tune
-#' @param parameter_b an interger hyperparameter to tune
-#' @param parameter_c an interger hyperparameter to tune
-#' @param quality a boolean value, TRUE/FALSE, quality measure indicator
-#' @param age a boolean value, TRUE/FALSE, age indicator
-#' @param state a boolean value, TRUE/FALSE, state indicator
-#' @param bloodgroup a boolean value, TRUE/FALSE, blood group indicator
-#' @param accept_prob a numerical value between 0 and 1, which is a user defined minimum acceptence probability, then for different recipient, we randomly sample from this value to 1, the default value is NULL, which means we give an accept rate based on HLA matchability
-#' @param yearly_scale a vector representing yearly scale, this allows the user to define different accpetence rate for different years
+#' Shared decision-making selection function for national allocation using probabilistic choice.
+#' @param recip_matrix A `data.frame` with recipient features; this is the input recipient matrix.
+#' @param donor_matrix A `data.frame` with donor features; this is the input donor matrix.
+#' @param allocation_score A vector; this is the score for each pair.
+#' @param HLA A matrix; this is the calculated HLA mismatching counts matrix.
+#' @param graft_number A numerical value; this is the graft number.
+#' @param parameter_a An integer hyperparameter to tune.
+#' @param parameter_b An integer hyperparameter to tune.
+#' @param parameter_c An integer hyperparameter to tune.
+#' @param quality A boolean value (`TRUE`/`FALSE`); quality measure indicator.
+#' @param age A boolean value (`TRUE`/`FALSE`); age indicator.
+#' @param state A boolean value (`TRUE`/`FALSE`); state indicator.
+#' @param bloodgroup A boolean value (`TRUE`/`FALSE`); blood group indicator.
+#' @param accept_prob A numerical value between 0 and 1; user-defined minimum acceptance probability, randomly sampled from this value to 1 across recipients. Defaults to `NULL`, which sets an acceptance rate based on HLA matchability.
+#' @param yearly_scale A vector representing yearly scale; allows the user to define different acceptance rates for different years.
 #'
-#'
-#' @return a data.frame with matched recipient
+#' @return A `data.frame` with matched recipients.
 #'
 #' @examples
 #' data("rawdata", package = "simKAP")
 #' data("newdata", package = "simKAP")
-#' HLA_matrix <- hla_match(raw_recip_matrix_subset, raw_donor_matrix[1,])
+#' HLA_matrix <- hla_match(raw_recip_matrix_subset, raw_donor_matrix[1, ])
 #'
-#' selected <- dm_national_choice(raw_recip_matrix_subset,raw_donor_matrix[1,],
-#' allocation_score=allocation_national(raw_recip_matrix_subset,raw_donor_matrix[1,],HLA_matrix),
-#' HLA_matrix,1,1,1,1,TRUE,TRUE,TRUE,TRUE,accept_prob = NULL, yearly_scale=rep(1, 100));
+#' selected <- dm_national_choice(raw_recip_matrix_subset,
+#'                                raw_donor_matrix[1, ],
+#'                                allocation_score = allocation_national(raw_recip_matrix_subset, raw_donor_matrix[1, ], HLA_matrix),
+#'                                HLA_matrix,
+#'                                1, 1, 1, 1,
+#'                                TRUE, TRUE, TRUE, TRUE,
+#'                                accept_prob = NULL,
+#'                                yearly_scale = rep(1, 100))
 #' @export
 
 
@@ -219,33 +223,37 @@ dm_national_choice <- function(recip_matrix = NULL,
 
 
 
-#' selection
+#' National Formula Selection
 #'
-#' this is the sdm1
-#' @param recip_matrix a data.frame with recipient features, this is the input recipient matrix
-#' @param donor_matrix a data.frame with donor features, this is the input donor matrix
-#' @param allocation_score a vector, this is the score for each pair
-#' @param HLA a matrix, this is the calculated HLA mismatching counts matrix
-#' @param graft_number a numerical value, this is the graft number
-#' @param parameter_a an interger hyperparameter to tune
-#' @param parameter_b an interger hyperparameter to tune
-#' @param parameter_c an interger hyperparameter to tune
-#' @param quality a boolean value, TRUE/FALSE, quality measure indicator
-#' @param age a boolean value, TRUE/FALSE, age indicator
-#' @param state a boolean value, TRUE/FALSE, state indicator
-#' @param bloodgroup a boolean value, TRUE/FALSE, blood group indicator
-#' @param accept_prob a numerical value between 0 and 1, which is a user defined minimum acceptence probability, then for different recipient, we randomly sample from this value to 1, the default value is NULL, which means we give an accept rate based on HLA matchability
-#' @param yearly_scale a vector representing yearly scale, this allows the user to define different accpetence rate for different years
+#' Shared decision-making selection function for national allocation using formula-based acceptance.
+#' @param recip_matrix A `data.frame` with recipient features; this is the input recipient matrix.
+#' @param donor_matrix A `data.frame` with donor features; this is the input donor matrix.
+#' @param allocation_score A vector; this is the score for each pair.
+#' @param HLA A matrix; this is the calculated HLA mismatching counts matrix.
+#' @param graft_number A numerical value; this is the graft number.
+#' @param parameter_a An integer hyperparameter to tune.
+#' @param parameter_b An integer hyperparameter to tune.
+#' @param parameter_c An integer hyperparameter to tune.
+#' @param quality A boolean value (`TRUE`/`FALSE`); quality measure indicator.
+#' @param age A boolean value (`TRUE`/`FALSE`); age indicator.
+#' @param state A boolean value (`TRUE`/`FALSE`); state indicator.
+#' @param bloodgroup A boolean value (`TRUE`/`FALSE`); blood group indicator.
+#' @param accept_prob A numerical value between 0 and 1; user-defined minimum acceptance probability, randomly sampled from this value to 1 across recipients. Defaults to `NULL`, which sets an acceptance rate based on HLA matchability.
+#' @param yearly_scale A vector representing yearly scale; allows the user to define different acceptance rates for different years.
 #'
-#'
-#' @return a data.frame with matched recipient
+#' @return A `data.frame` with matched recipients.
 #' @examples
 #' data("newdata", package = "simKAP")
-#' HLA_matrix <- hla_match(raw_recip_matrix_subset, raw_donor_matrix[1,])
+#' HLA_matrix <- hla_match(raw_recip_matrix_subset, raw_donor_matrix[1, ])
 #'
-#' selected <- dm_national_formula(raw_recip_matrix_subset,raw_donor_matrix[1,],
-#' allocation_score=allocation_national(raw_recip_matrix_subset,raw_donor_matrix[1,],HLA_matrix),
-#' HLA_matrix,1,1,1,1,TRUE,TRUE,TRUE,TRUE,accept_prob = NULL, yearly_scale=rep(1, 100));
+#' selected <- dm_national_formula(raw_recip_matrix_subset,
+#'                                 raw_donor_matrix[1, ],
+#'                                 allocation_score = allocation_national(raw_recip_matrix_subset, raw_donor_matrix[1, ], HLA_matrix),
+#'                                 HLA_matrix,
+#'                                 1, 1, 1, 1,
+#'                                 TRUE, TRUE, TRUE, TRUE,
+#'                                 accept_prob = NULL,
+#'                                 yearly_scale = rep(1, 100))
 #' @export
 
 
@@ -586,31 +594,32 @@ dm_national_formula <- function(recip_matrix = NULL,
 
 
 
-#' selection
+#' National Top-Matches Selection
 #'
-#' this is the sdm2
+#' Shared decision-making selection function for national allocation selecting from top matches.
 #'
-#' @param recip_matrix a data.frame with recipient features, this is the input recipient matrix
-#' @param donor_matrix a data.frame with donor features, this is the input donor matrix
-#' @param allocation_score a vector, this is the score for each pair
-#' @param HLA a matrix, this is the calculated HLA mismatching counts matrix
-#' @param graft_number a numerical value, this is the graft number
-#' @param parameter_a an integer hyperparameter to tune
-#' @param parameter_b an integer hyperparameter to tune
-#' @param top_matches an integer, top match parameter
-#' @param age a boolean value, TRUE/FALSE, age indicator
-#' @param bloodgroup a boolean value, TRUE/FALSE, blood group indicator
-#' @param parameter_state an integer, state parameter
+#' @param recip_matrix A `data.frame` with recipient features; this is the input recipient matrix.
+#' @param donor_matrix A `data.frame` with donor features; this is the input donor matrix.
+#' @param allocation_score A vector; this is the score for each pair.
+#' @param HLA A matrix; this is the calculated HLA mismatching counts matrix.
+#' @param graft_number A numerical value; this is the graft number.
+#' @param parameter_a An integer hyperparameter to tune.
+#' @param parameter_b An integer hyperparameter to tune.
+#' @param top_matches An integer; top match parameter.
+#' @param age A boolean value (`TRUE`/`FALSE`); age indicator.
+#' @param bloodgroup A boolean value (`TRUE`/`FALSE`); blood group indicator.
+#' @param parameter_state An integer; state parameter.
 #'
-#'
-#' @return a data.frame with matched recipient
+#' @return A `data.frame` with matched recipients.
 #' @examples
 #' data("newdata", package = "simKAP")
-#' HLA_matrix <- hla_match(raw_recip_matrix_subset, raw_donor_matrix[1,])
+#' HLA_matrix <- hla_match(raw_recip_matrix_subset, raw_donor_matrix[1, ])
 #'
-#' selected <- dm_national_top(raw_recip_matrix_subset,raw_donor_matrix[1,],
-#' allocation_score=allocation_national(raw_recip_matrix_subset,raw_donor_matrix[1,],HLA_matrix),
-#' HLA_matrix,1,1,1,1.5,1.5,20,15);
+#' selected <- dm_national_top(raw_recip_matrix_subset,
+#'                             raw_donor_matrix[1, ],
+#'                             allocation_score = allocation_national(raw_recip_matrix_subset, raw_donor_matrix[1, ], HLA_matrix),
+#'                             HLA_matrix,
+#'                             1, 1, 1, 1.5, 1.5, 20, 15)
 #' @export
 
 
@@ -701,34 +710,37 @@ dm_national_top <- function(recip_matrix = NULL,
 
 
 
-#' selection
+#' State Choice Selection
 #'
-#' this is the sdm1
+#' Shared decision-making selection function for state allocation using probabilistic choice.
 #'
-#' @return matched recipient
-#' @param recip_matrix a data.frame with recipient features, this is the input recipient matrix
-#' @param donor_matrix a data.frame with donor features, this is the input donor matrix
-#' @param allocation_score a vector, this is the score for each pair
-#' @param HLA a matrix, this is the calculated HLA mismatching counts matrix
-#' @param graft_number a numerical value, this is the graft number
-#' @param parameter_state_a an interger hyperparameter to tune
-#' @param parameter_state_b an interger hyperparameter to tune
-#' @param parameter_state_c an interger hyperparameter to tune
-#' @param quality a boolean value, TRUE/FALSE, quality measure indicator
-#' @param age a boolean value, TRUE/FALSE, age indicator
-#' @param bloodgroup a boolean value, TRUE/FALSE, blood group indicator
-#' @param accept_prob a numerical value between 0 and 1, acceptence probability
-#' @param yearly_scale a vector representing yearly scale
+#' @param recip_matrix A `data.frame` with recipient features; this is the input recipient matrix.
+#' @param donor_matrix A `data.frame` with donor features; this is the input donor matrix.
+#' @param allocation_score A vector; this is the score for each pair.
+#' @param HLA A matrix; this is the calculated HLA mismatching counts matrix.
+#' @param graft_number A numerical value; this is the graft number.
+#' @param parameter_state_a An integer hyperparameter to tune.
+#' @param parameter_state_b An integer hyperparameter to tune.
+#' @param parameter_state_c An integer hyperparameter to tune.
+#' @param quality A boolean value (`TRUE`/`FALSE`); quality measure indicator.
+#' @param age A boolean value (`TRUE`/`FALSE`); age indicator.
+#' @param bloodgroup A boolean value (`TRUE`/`FALSE`); blood group indicator.
+#' @param accept_prob A numerical value between 0 and 1; acceptance probability.
+#' @param yearly_scale A vector representing yearly scale.
 #'
-#'
-#' @return a data.frame with matched recipient
+#' @return A `data.frame` with matched recipients.
 #' @examples
 #' data("newdata", package = "simKAP")
-#' HLA_matrix <- hla_match(raw_recip_matrix_subset, raw_donor_matrix[1,])
+#' HLA_matrix <- hla_match(raw_recip_matrix_subset, raw_donor_matrix[1, ])
 #'
-#' selected <- dm_state_choice(raw_recip_matrix_subset,raw_donor_matrix[1,],
-#' allocation_score=allocation_national(raw_recip_matrix_subset,raw_donor_matrix[1,],HLA_matrix),
-#' HLA_matrix,1,1,1,1,TRUE,TRUE,TRUE,accept_prob = NULL, yearly_scale=rep(1, 100));
+#' selected <- dm_state_choice(raw_recip_matrix_subset,
+#'                             raw_donor_matrix[1, ],
+#'                             allocation_score = allocation_national(raw_recip_matrix_subset, raw_donor_matrix[1, ], HLA_matrix),
+#'                             HLA_matrix,
+#'                             1, 1, 1, 1,
+#'                             TRUE, TRUE, TRUE,
+#'                             accept_prob = NULL,
+#'                             yearly_scale = rep(1, 100))
 #' @export
 #'
 
@@ -846,31 +858,36 @@ dm_state_choice <- function(recip_matrix = NULL,
 
 }
 
-#' selection
+#' State Formula Selection
 #'
-#' this is the sdm1
-#' @param recip_matrix a data.frame with recipient features, this is the input recipient matrix
-#' @param donor_matrix a data.frame with donor features, this is the input donor matrix
-#' @param allocation_score a vector, this is the score for each pair
-#' @param HLA a matrix, this is the calculated HLA mismatching counts matrix
-#' @param graft_number a numerical value, this is the graft number
-#' @param parameter_state_a an integer hyperparameter to tune
-#' @param parameter_state_b an integer hyperparameter to tune
-#' @param parameter_state_c an integer hyperparameter to tune
-#' @param age a boolean value, TRUE/FALSE, age indicator
-#' @param bloodgroup a boolean value, TRUE/FALSE, blood group indicator
-#' @param accept_prob a numerical value between 0 and 1, acceptence probability
-#' @param yearly_scale a vector, yearly scale
-#' @param quality a boolean value, TRUE/FALSE, quality indicator
+#' Shared decision-making selection function for state allocation using formula-based acceptance.
+#' @param recip_matrix A `data.frame` with recipient features; this is the input recipient matrix.
+#' @param donor_matrix A `data.frame` with donor features; this is the input donor matrix.
+#' @param allocation_score A vector; this is the score for each pair.
+#' @param HLA A matrix; this is the calculated HLA mismatching counts matrix.
+#' @param graft_number A numerical value; this is the graft number.
+#' @param parameter_state_a An integer hyperparameter to tune.
+#' @param parameter_state_b An integer hyperparameter to tune.
+#' @param parameter_state_c An integer hyperparameter to tune.
+#' @param age A boolean value (`TRUE`/`FALSE`); age indicator.
+#' @param bloodgroup A boolean value (`TRUE`/`FALSE`); blood group indicator.
+#' @param accept_prob A numerical value between 0 and 1; acceptance probability.
+#' @param yearly_scale A vector representing yearly scale.
+#' @param quality A boolean value (`TRUE`/`FALSE`); quality indicator.
 #'
-#' @return a data.frame with matched recipient
+#' @return A `data.frame` with matched recipients.
 #' @examples
 #' data("newdata", package = "simKAP")
-#' HLA_matrix <- hla_match(raw_recip_matrix_subset, raw_donor_matrix[1,])
+#' HLA_matrix <- hla_match(raw_recip_matrix_subset, raw_donor_matrix[1, ])
 #'
-#' selected <- dm_state_formula(raw_recip_matrix_subset,raw_donor_matrix[1,],
-#' allocation_score=allocation_national(raw_recip_matrix_subset,raw_donor_matrix[1,],HLA_matrix),
-#' HLA_matrix,1,1,1,TRUE,TRUE,TRUE,accept_prob = NULL, yearly_scale=rep(1, 100));
+#' selected <- dm_state_formula(raw_recip_matrix_subset,
+#'                              raw_donor_matrix[1, ],
+#'                              allocation_score = allocation_national(raw_recip_matrix_subset, raw_donor_matrix[1, ], HLA_matrix),
+#'                              HLA_matrix,
+#'                              1, 1, 1,
+#'                              TRUE, TRUE, TRUE,
+#'                              accept_prob = NULL,
+#'                              yearly_scale = rep(1, 100))
 #' @export
 #'
 
@@ -1008,32 +1025,32 @@ dm_state_formula <- function(recip_matrix = NULL,
 
 
 
-#' selection
+#' State Top-Matches Selection
 #'
-#' this is the sdm2
-#' @param recip_matrix a data.frame with recipient features, this is the input recipient matrix
-#' @param donor_matrix a data.frame with donor features, this is the input donor matrix
-#' @param allocation_score a vector, this is the score for each pair
-#' @param HLA a matrix, this is the calculated HLA mismatching counts matrix
-#' @param graft_number a numerical value, this is the graft number
-#' @param parameter_state_a an integer hyperparameter to tune
-#' @param parameter_state_b an integer hyperparameter to tune
-#' @param top_state_matches an integer, top match parameter
-#' @param age a boolean value, TRUE/FALSE, age indicator
-#' @param bloodgroup a boolean value, TRUE/FALSE, blood group indicator
-#' @param parameter_state an integer, state parameter
+#' Shared decision-making selection function for state allocation selecting from top matches.
+#' @param recip_matrix A `data.frame` with recipient features; this is the input recipient matrix.
+#' @param donor_matrix A `data.frame` with donor features; this is the input donor matrix.
+#' @param allocation_score A vector; this is the score for each pair.
+#' @param HLA A matrix; this is the calculated HLA mismatching counts matrix.
+#' @param graft_number A numerical value; this is the graft number.
+#' @param parameter_state_a An integer hyperparameter to tune.
+#' @param parameter_state_b An integer hyperparameter to tune.
+#' @param top_state_matches An integer; top match parameter.
+#' @param age A boolean value (`TRUE`/`FALSE`); age indicator.
+#' @param bloodgroup A boolean value (`TRUE`/`FALSE`); blood group indicator.
+#' @param parameter_state An integer; state parameter.
 #'
-#'
-#' @return a data.frame with matched recipient
+#' @return A `data.frame` with matched recipients.
 #'
 #' @examples
 #' data("newdata", package = "simKAP")
-#' HLA_matrix <- hla_match(raw_recip_matrix_subset, raw_donor_matrix[1,])
+#' HLA_matrix <- hla_match(raw_recip_matrix_subset, raw_donor_matrix[1, ])
 #'
-#' selected <- dm_state_top(raw_recip_matrix_subset,raw_donor_matrix[1,],
-#' allocation_score=allocation_national(raw_recip_matrix_subset,raw_donor_matrix[1,],HLA_matrix),
-#' HLA_matrix,1,1,1.5,1.5,15,10);
-#'
+#' selected <- dm_state_top(raw_recip_matrix_subset,
+#'                          raw_donor_matrix[1, ],
+#'                          allocation_score = allocation_national(raw_recip_matrix_subset, raw_donor_matrix[1, ], HLA_matrix),
+#'                          HLA_matrix,
+#'                          1, 1, 1.5, 1.5, 15, 10)
 #' @export
 #'
 

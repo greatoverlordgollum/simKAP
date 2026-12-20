@@ -1,22 +1,23 @@
-#' national_selection_pool
+#' National Selection Pool
 #'
-#' this is the Australia current national recipient selection pool
+#' This is the current Australian national recipient selection pool.
 #'
-#' @param recip_matrix a data.frame, this is the input recipient matrix
-#' @param donor_matrix a data.frame, this is the input donor matrix
-#' @param whichdonor a categorical donor id, this is the incoming kidney from one donor
-#' @param bloodGroup_strict_match a boolean value, TRUE/FALSE, this is to define whether we want the strict match for bloodgroup or not
-#' @param AB_priority a boolean value, TRUE/FALSE, this is to define whether AB group can get from other blood group or not
-#' @return a data.frame contains eligible recipients
+#' @param recip_matrix A `data.frame`; this is the input recipient matrix.
+#' @param donor_matrix A `data.frame`; this is the input donor matrix.
+#' @param whichdonor A categorical donor ID; this is the incoming kidney from one donor.
+#' @param bloodGroup_strict_match A boolean value (`TRUE`/`FALSE`); defines whether strict matching for blood group is required.
+#' @param AB_priority A boolean value (`TRUE`/`FALSE`); defines whether blood group AB recipients can receive from other blood groups.
+#' @return A `data.frame` containing eligible recipients.
 #'
 #' @examples
-#'
 #' data("rawdata", package = "simKAP")
-#' rawdata$donor_rank = rank(rawdata[,'donor_kdri']) / nrow(rawdata)
+#' rawdata$donor_rank <- rank(rawdata[, "donor_kdri"]) / nrow(rawdata)
 #'
-#'
-#' selectionpool1.2 <- selection_default(rawdata,rawdata,1,
-#' bloodGroup_strict_match = TRUE,AB_priority = TRUE);
+#' selectionpool1.2 <- selection_default(rawdata,
+#'                                       rawdata,
+#'                                       1,
+#'                                       bloodGroup_strict_match = TRUE,
+#'                                       AB_priority = TRUE)
 #'
 #' @export
 #'
@@ -59,24 +60,28 @@ selection_default <- function(recip_matrix, donor_matrix,
 
 
 
-#' us_selection_pool (updated recip epts for the new tx_date)
+#' US-Inspired Co-Risk Selection Pool
 #'
-#' this is the us inspired recipient selection pool
-#' @param recip_matrix a data.frame, this is the input recipient matrix
-#' @param donor_matrix a data.frame, this is the input donor matrix
-#' @param whichdonor a categorical donor id, this is the incoming kidney from one donor
-#' @param bloodGroup_strict_match a boolean value, TRUE/FALSE, this is to define whether we want the strict match for bloodgroup or not
-#' @param AB_priority a boolean value, TRUE/FALSE, this is to define whether AB group can get from other blood group or not
-#' @param threshold_number a numerical value between 0 and 1, this is the threshold number we would like to use for matching
-#' @return a data.frame contains eligible recipients
+#' This is a recipient pool inspired from the United States.
+#' @param recip_matrix A `data.frame`; this is the input recipient matrix.
+#' @param donor_matrix A `data.frame`; this is the input donor matrix.
+#' @param whichdonor A categorical donor ID; this is the incoming kidney from one donor.
+#' @param bloodGroup_strict_match A boolean value (`TRUE`/`FALSE`); defines whether strict matching for blood group is required.
+#' @param AB_priority A boolean value (`TRUE`/`FALSE`); defines whether blood group AB recipients can receive from other blood groups.
+#' @param threshold_number A numerical value between 0 and 1; this is the threshold number used for matching.
+#' @return A `data.frame` containing eligible recipients.
 #'
 #' @examples
 #' data("rawdata", package = "simKAP")
-#' rawdata$donor_rank = rank(rawdata[,'donor_kdri']) / nrow(rawdata)
+#' rawdata$donor_rank <- rank(rawdata[, "donor_kdri"]) / nrow(rawdata)
 #'
-#' rawdata$recip_tx_date=rawdata$tx_date
-#' selectionpool2.2 <- selection_corisk(rawdata,rawdata,threshold_number = 0.1,
-#' whichdonor=1,bloodGroup_strict_match = TRUE,AB_priority = TRUE);
+#' rawdata$recip_tx_date <- rawdata$tx_date
+#' selectionpool2.2 <- selection_corisk(rawdata,
+#'                                      rawdata,
+#'                                      threshold_number = 0.1,
+#'                                      whichdonor = 1,
+#'                                      bloodGroup_strict_match = TRUE,
+#'                                      AB_priority = TRUE)
 #' @export
 #'
 #'
@@ -142,25 +147,29 @@ selection_corisk <- function(recip_matrix, donor_matrix,
 }
 
 
-#' au_slicingwindow_selection_pool (updated recip epts for the new tx_date)
+#' Australian Threshold-Matching Selection Pool
 #'
-#' this is the au with threshold matching selection pool
+#' This is the Australian recipient pool with selection based on threshold matching.
 #'
-#' @param recip_matrix a data.frame, this is the input recipient matrix
-#' @param donor_matrix a data.frame, this is the input donor matrix
-#' @param whichdonor a categorical donor id, this is the incoming kidney from one donor
-#' @param bloodGroup_strict_match a boolean value, TRUE/FALSE, this is to define whether we want the strict match for bloodgroup or not
-#' @param AB_priority a boolean value, TRUE/FALSE, this is to define whether AB group can get from other blood group or not
-#' @param threshold_number a numerical value between 0 and 1, this is the threshold number we would like to use for matching
-#' @return a data.frame contains eligible recipients
+#' @param recip_matrix A `data.frame`; this is the input recipient matrix.
+#' @param donor_matrix A `data.frame`; this is the input donor matrix.
+#' @param whichdonor A categorical donor ID; this is the incoming kidney from one donor.
+#' @param bloodGroup_strict_match A boolean value (`TRUE`/`FALSE`); defines whether strict matching for blood group is required.
+#' @param AB_priority A boolean value (`TRUE`/`FALSE`); defines whether blood group AB recipients can receive from other blood groups.
+#' @param threshold_number A numerical value between 0 and 1; this is the threshold number used for matching.
+#' @return A `data.frame` containing eligible recipients.
 #'
 #' @examples
 #' data("rawdata", package = "simKAP")
-#' rawdata$donor_rank = rank(rawdata[,'donor_kdri']) / nrow(rawdata)
+#' rawdata$donor_rank <- rank(rawdata[, "donor_kdri"]) / nrow(rawdata)
 #'
-#' rawdata$recip_tx_date=rawdata$tx_date
-#' selectionpool1.1 <- selection_irisk(rawdata,rawdata,threshold_number = 0.1,
-#' whichdonor=1,bloodGroup_strict_match = TRUE,AB_priority = TRUE);
+#' rawdata$recip_tx_date <- rawdata$tx_date
+#' selectionpool1.1 <- selection_irisk(rawdata,
+#'                                     rawdata,
+#'                                     threshold_number = 0.1,
+#'                                     whichdonor = 1,
+#'                                     bloodGroup_strict_match = TRUE,
+#'                                     AB_priority = TRUE)
 #' @export
 #'
 
@@ -220,23 +229,27 @@ selection_irisk = function(recip_matrix,
 
 
 
-#' age based only match with <35 matched to >35, 35-65 and then >65 (updated recip epts for the new tx_date)
+#' Age-Based Co-Risk Selection Pool
 #'
+#' This function implements age-based matching. It matches individuals younger than 35 initially to individuals younger than 35, then those aged 35-65, and then those older than 65.
 #'
-#' @param recip_matrix a data.frame, this is the input recipient matrix
-#' @param donor_matrix a data.frame, this is the input donor matrix
-#' @param whichdonor a categorical donor id, this is the incoming kidney from one donor
-#' @param bloodGroup_strict_match a boolean value, TRUE/FALSE, this is to define whether we want the strict match for bloodgroup or not
-#' @param AB_priority a boolean value, TRUE/FALSE, this is to define whether AB group can get from other blood group or not
-#' @return a data.frame contains eligible recipients
+#' @param recip_matrix A `data.frame`; this is the input recipient matrix.
+#' @param donor_matrix A `data.frame`; this is the input donor matrix.
+#' @param whichdonor A categorical donor ID; this is the incoming kidney from one donor.
+#' @param bloodGroup_strict_match A boolean value (`TRUE`/`FALSE`); defines whether strict matching for blood group is required.
+#' @param AB_priority A boolean value (`TRUE`/`FALSE`); defines whether blood group AB recipients can receive from other blood groups.
+#' @return A `data.frame` containing eligible recipients.
 #'
 #' @examples
 #' data("rawdata", package = "simKAP")
-#' rawdata$donor_rank = rank(rawdata[,'donor_kdri']) / nrow(rawdata)
+#' rawdata$donor_rank <- rank(rawdata[, "donor_kdri"]) / nrow(rawdata)
 #'
-#' rawdata$recip_tx_date=rawdata$tx_date
-#' selectionpool2.2 <- selection_corisk_age(rawdata,rawdata,
-#' whichdonor=1,bloodGroup_strict_match = TRUE,AB_priority = TRUE);
+#' rawdata$recip_tx_date <- rawdata$tx_date
+#' selectionpool2.2 <- selection_corisk_age(rawdata,
+#'                                          rawdata,
+#'                                          whichdonor = 1,
+#'                                          bloodGroup_strict_match = TRUE,
+#'                                          AB_priority = TRUE)
 #' @export
 #'
 #'
@@ -304,34 +317,44 @@ selection_corisk_age <- function(recip_matrix, donor_matrix,
 }
 
 
-#' us_selection_pool (updated recip epts for the new tx_date) with flexible calculation of epts, kdri
+#' Flexible US-Inspired Co-Risk Selection Pool
 #'
-#' this is the us inspired recipient selection pool with flexible calculation of epts, kdri
-#' @param recip_matrix a data.frame, this is the input recipient matrix
-#' @param donor_matrix a data.frame, this is the input donor matrix
-#' @param whichdonor a categorical donor id, this is the incoming kidney from one donor
-#' @param bloodGroup_strict_match a boolean value, TRUE/FALSE, this is to define whether we want the strict match for bloodgroup or not
-#' @param AB_priority a boolean value, TRUE/FALSE, this is to define whether AB group can get from other blood group or not
-#' @param threshold_number a numerical value between 0 and 1, this is the threshold number we would like to use for matching
-#' @param recip_variable_names a categorical vector contains variables used in the calculation
-#' @param donor_variable_names a categorical vector contains variables used in the calculation
-#' @param historical_data a data.frame, this is data used to train the model, notice that this must contatin the variable "binary_outcome" which indicates the binary response variable used in the training data
-#' @return a data.frame contains eligible recipients
+#' This is a recipient selection pool inspired by the United States with flexible calculations of EPTS and KDRI.
+#' @param recip_matrix A `data.frame`; this is the input recipient matrix.
+#' @param donor_matrix A `data.frame`; this is the input donor matrix.
+#' @param whichdonor A categorical donor ID; this is the incoming kidney from one donor.
+#' @param bloodGroup_strict_match A boolean value (`TRUE`/`FALSE`); defines whether strict matching for blood group is required.
+#' @param AB_priority A boolean value (`TRUE`/`FALSE`); defines whether blood group AB recipients can receive from other blood groups.
+#' @param threshold_number A numerical value between 0 and 1; this is the threshold number used for matching.
+#' @param recip_variable_names A character vector containing recipient variables used in the calculation.
+#' @param donor_variable_names A character vector containing donor variables used in the calculation.
+#' @param historical_data A `data.frame`; data used to train the model. Note that it must contain `"binary_outcome"`, which indicates the binary response variable used in the training data.
+#' @return A `data.frame` containing eligible recipients.
 #'
 #' @examples
 #' data("rawdata", package = "simKAP")
-#' rawdata$donor_rank = rank(rawdata[,'donor_kdri']) / nrow(rawdata)
+#' rawdata$donor_rank <- rank(rawdata[, "donor_kdri"]) / nrow(rawdata)
 #'
-#' rawdata$recip_tx_date=rawdata$tx_date
-#' recip_variable_names=c("recip_age","recip_diabetes")
-#' donor_variable_names=c("donor_age","donor_diabetes")
-#' historical_data=rawdata
-#' historical_data$binary_outcome=as.vector(ifelse(historical_data$tx_status==0&historical_data$tx_period>2920,0,ifelse(historical_data$tx_status==1& historical_data$tx_period<5*365,1,2))) #8yr 5yr
-#' historical_data=historical_data[-which(historical_data$binary_outcome==2),]
-#' historical_data$binary_outcome=as.factor(as.character(historical_data$binary_outcome))
+#' rawdata$recip_tx_date <- rawdata$tx_date
+#' recip_variable_names <- c("recip_age", "recip_diabetes")
+#' donor_variable_names <- c("donor_age", "donor_diabetes")
+#' historical_data <- rawdata
+#' historical_data$binary_outcome <- as.vector(ifelse(
+#'   historical_data$tx_status == 0 & historical_data$tx_period > 2920, 0,
+#'   ifelse(historical_data$tx_status == 1 & historical_data$tx_period < 5 * 365, 1, 2)
+#' ))
+#' historical_data <- historical_data[-which(historical_data$binary_outcome == 2), ]
+#' historical_data$binary_outcome <- as.factor(as.character(historical_data$binary_outcome))
 #'
-#' selectionpool2.2 <- selection_corisk_flexible(rawdata,rawdata,threshold_number = 0.1,
-#' whichdonor=1,bloodGroup_strict_match = TRUE,AB_priority = TRUE,recip_variable_names,donor_variable_names,historical_data);
+#' selectionpool2.2 <- selection_corisk_flexible(rawdata,
+#'                                               rawdata,
+#'                                               threshold_number = 0.1,
+#'                                               whichdonor = 1,
+#'                                               bloodGroup_strict_match = TRUE,
+#'                                               AB_priority = TRUE,
+#'                                               recip_variable_names,
+#'                                               donor_variable_names,
+#'                                               historical_data)
 #' @export
 #'
 #'
@@ -416,35 +439,45 @@ selection_corisk_flexible <- function(recip_matrix, donor_matrix,
 }
 
 
-#' au_slicingwindow_selection_pool (updated recip epts for the new tx_date) with flexible calculation of epts, kdri
+#' Flexible Australian Threshold-Matching Selection Pool
 #'
-#' this is the au with threshold matching selection pool with flexible calculation of epts, kdri
+#' This is the Australian selection pool with threshold matching, and flexible calculations of EPTS and KDRI.
 #'
-#' @param recip_matrix a data.frame, this is the input recipient matrix
-#' @param donor_matrix a data.frame, this is the input donor matrix
-#' @param whichdonor a categorical donor id, this is the incoming kidney from one donor
-#' @param bloodGroup_strict_match a boolean value, TRUE/FALSE, this is to define whether we want the strict match for bloodgroup or not
-#' @param AB_priority a boolean value, TRUE/FALSE, this is to define whether AB group can get from other blood group or not
-#' @param threshold_number a numerical value between 0 and 1, this is the threshold number we would like to use for matching
-#' @param recip_variable_names a categorical vector contains variables used in the calculation
-#' @param donor_variable_names a categorical vector contains variables used in the calculation
-#' @param historical_data a data.frame, this is data used to train the model, notice that this must contatin the variable "binary_outcome" which indicates the binary response variable used in the training data
-#' @return a data.frame contains eligible recipients
+#' @param recip_matrix A `data.frame`; this is the input recipient matrix.
+#' @param donor_matrix A `data.frame`; this is the input donor matrix.
+#' @param whichdonor A categorical donor ID; this is the incoming kidney from one donor.
+#' @param bloodGroup_strict_match A boolean value (`TRUE`/`FALSE`); defines whether strict matching for blood group is required.
+#' @param AB_priority A boolean value (`TRUE`/`FALSE`); defines whether blood group AB recipients can receive from other blood groups.
+#' @param threshold_number A numerical value between 0 and 1; this is the threshold number used for matching.
+#' @param recip_variable_names A character vector containing recipient variables used in the calculation.
+#' @param donor_variable_names A character vector containing donor variables used in the calculation.
+#' @param historical_data A `data.frame`; data used to train the model. Note that it must contain `"binary_outcome"`, which indicates the binary response variable used in the training data.
+#' @return A `data.frame` containing eligible recipients.
 #'
 #' @examples
 #' data("rawdata", package = "simKAP")
-#' rawdata$donor_rank = rank(rawdata[,'donor_kdri']) / nrow(rawdata)
+#' rawdata$donor_rank <- rank(rawdata[, "donor_kdri"]) / nrow(rawdata)
 #'
-#' rawdata$recip_tx_date=rawdata$tx_date
-#' recip_variable_names=c("recip_age","recip_diabetes")
-#' donor_variable_names=c("donor_age","donor_diabetes")
-#' historical_data=rawdata
-#' historical_data$binary_outcome=as.vector(ifelse(historical_data$tx_status==0&historical_data$tx_period>2920,0,ifelse(historical_data$tx_status==1& historical_data$tx_period<5*365,1,2))) #8yr 5yr
-#' historical_data=historical_data[-which(historical_data$binary_outcome==2),]
-#' historical_data$binary_outcome=as.factor(as.character(historical_data$binary_outcome))
+#' rawdata$recip_tx_date <- rawdata$tx_date
+#' recip_variable_names <- c("recip_age", "recip_diabetes")
+#' donor_variable_names <- c("donor_age", "donor_diabetes")
+#' historical_data <- rawdata
+#' historical_data$binary_outcome <- as.vector(ifelse(
+#'   historical_data$tx_status == 0 & historical_data$tx_period > 2920, 0,
+#'   ifelse(historical_data$tx_status == 1 & historical_data$tx_period < 5 * 365, 1, 2)
+#' ))
+#' historical_data <- historical_data[-which(historical_data$binary_outcome == 2), ]
+#' historical_data$binary_outcome <- as.factor(as.character(historical_data$binary_outcome))
 #'
-#' selectionpool2.2 <- selection_irisk_flexible(rawdata,rawdata,threshold_number = 0.1,
-#' whichdonor=1,bloodGroup_strict_match = TRUE,AB_priority = TRUE,recip_variable_names,donor_variable_names,historical_data);
+#' selectionpool2.2 <- selection_irisk_flexible(rawdata,
+#'                                              rawdata,
+#'                                              threshold_number = 0.1,
+#'                                              whichdonor = 1,
+#'                                              bloodGroup_strict_match = TRUE,
+#'                                              AB_priority = TRUE,
+#'                                              recip_variable_names,
+#'                                              donor_variable_names,
+#'                                              historical_data)
 #' @export
 #'
 #'
@@ -523,29 +556,36 @@ selection_irisk_flexible = function(recip_matrix,
 
 
 
-#' get user defined epts and kdri
+#' Custom EPTS and KDRI Calculation
 #'
-#' this is the function where users can feed the variables in to get their own "epts" and "kdri" as risk vectors
+#' This function allows users to feed in variables to get their own "EPTS" and "KDRI" scores as risk vectors.
 #'
-#' @param recip_matrix a data.frame, this is the input recipient matrix
-#' @param donor_matrix a data.frame, this is the input donor matrix
-#' @param historical_data a data.frame, this is data used to train the model, notice that this must contatin the variable "binary_outcome" which indicates the binary response variable used in the training data
-#' @param donor_variable_names a categorical vector contains variables used in the calculation
-#' @param recip_variable_names a categorical vector contains variables used in the calculation
-#' @return a list of length two contains recip_epts_new and donor_kdri_new
+#' @param recip_matrix A `data.frame`; this is the input recipient matrix.
+#' @param donor_matrix A `data.frame`; this is the input donor matrix.
+#' @param historical_data A `data.frame`; data used to train the model. Note that it must contain `"binary_outcome"`, which indicates the binary response variable used in the training data.
+#' @param donor_variable_names A character vector containing donor variables used in the calculation.
+#' @param recip_variable_names A character vector containing recipient variables used in the calculation.
+#' @return A list of length two containing `recip_epts_new` and `donor_kdri_new`.
 #'
 #' @examples
 #' data("rawdata", package = "simKAP")
-#' rawdata$donor_rank = rank(rawdata[,'donor_kdri']) / nrow(rawdata)
+#' rawdata$donor_rank <- rank(rawdata[, "donor_kdri"]) / nrow(rawdata)
 #'
-#' rawdata$recip_tx_date=rawdata$tx_date
-#' recip_variable_names=c("recip_age","recip_diabetes")
-#' donor_variable_names=c("donor_age","donor_diabetes")
-#' historical_data=rawdata
-#' historical_data$binary_outcome=as.vector(ifelse(historical_data$tx_status==0&historical_data$tx_period>2920,0,ifelse(historical_data$tx_status==1& historical_data$tx_period<5*365,1,2))) #8yr 5yr
-#' historical_data=historical_data[-which(historical_data$binary_outcome==2),]
-#' historical_data$binary_outcome=as.factor(as.character(historical_data$binary_outcome))
-#' epts_kdri_new <- epts_kdri_new(rawdata,rawdata,historical_data,recip_variable_names,donor_variable_names);
+#' rawdata$recip_tx_date <- rawdata$tx_date
+#' recip_variable_names <- c("recip_age", "recip_diabetes")
+#' donor_variable_names <- c("donor_age", "donor_diabetes")
+#' historical_data <- rawdata
+#' historical_data$binary_outcome <- as.vector(ifelse(
+#'   historical_data$tx_status == 0 & historical_data$tx_period > 2920, 0,
+#'   ifelse(historical_data$tx_status == 1 & historical_data$tx_period < 5 * 365, 1, 2)
+#' ))
+#' historical_data <- historical_data[-which(historical_data$binary_outcome == 2), ]
+#' historical_data$binary_outcome <- as.factor(as.character(historical_data$binary_outcome))
+#' epts_kdri_new <- epts_kdri_new(rawdata,
+#'                                rawdata,
+#'                                historical_data,
+#'                                recip_variable_names,
+#'                                donor_variable_names)
 #' @export
 #'
 

@@ -2,7 +2,7 @@
 % Please edit documentation in R/blg_match.R
 \name{blood_group_match}
 \alias{blood_group_match}
-\title{blood group match}
+\title{Blood Group Matching}
 \usage{
 blood_group_match(
   donor_bl,
@@ -12,23 +12,25 @@ blood_group_match(
 )
 }
 \arguments{
-\item{donor_bl}{a character value,this is the donor blood group}
+\item{donor_bl}{A character value; this is the donor blood group.}
 
-\item{recipient_bl}{a character value,this is the irecipient blood group}
+\item{recipient_bl}{A character value; this is the recipient blood group.}
 
-\item{strict_match}{a boolean value, TRUE/FALSE, this is the strict match indicator}
+\item{strict_match}{A boolean value (\code{TRUE}/\code{FALSE}); this is the strict match indicator.}
 
-\item{AB_priority}{a boolean value, TRUE/FALSE, this is the AB priority indicator}
+\item{AB_priority}{A boolean value (\code{TRUE}/\code{FALSE}); this is the AB priority indicator.}
 }
 \value{
-a data.frame with matched recipient and donor
+A \code{data.frame} with matched recipient and donor.
 }
 \description{
-this is the blood group match function
+The blood group matching function.
 }
 \examples{
 data("rawdata", package = "simKAP")
 
-
-blgmatch <- blood_group_match(rawdata$donor_blgroup,rawdata$recip_blgroup,TRUE,TRUE);
+blgmatch <- blood_group_match(rawdata$donor_blgroup,
+                              rawdata$recip_blgroup,
+                              TRUE,
+                              TRUE)
 }

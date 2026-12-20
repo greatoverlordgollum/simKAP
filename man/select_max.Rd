@@ -2,7 +2,7 @@
 % Please edit documentation in R/selection0.R
 \name{select_max}
 \alias{select_max}
-\title{selection}
+\title{Selection Function}
 \usage{
 select_max(
   recip_matrix = NULL,
@@ -13,24 +13,24 @@ select_max(
 )
 }
 \arguments{
-\item{recip_matrix}{a data.frame with recipient features, this is the input recipient matrix}
+\item{recip_matrix}{A \code{data.frame} with recipient features; this is the input recipient matrix.}
 
-\item{donor_matrix}{a data.frame with donor features, this is the input donor matrix}
+\item{donor_matrix}{A \code{data.frame} with donor features; this is the input donor matrix.}
 
-\item{allocation_score}{a vector, this is the score for each pair}
+\item{allocation_score}{A vector; this is the score for each pair.}
 
-\item{HLA}{a matrix, this is the calculated HLA mismatching counts matrix}
+\item{HLA}{A matrix; this is the calculated HLA mismatching counts matrix.}
 
-\item{graft_number}{a numerical value, this is the graft number}
+\item{graft_number}{A numerical value; this is the graft number.}
 }
 \value{
-a matrix contains allo_score, which is the alocation score for each new pair
+A matrix containing \code{allo_score}, which is the allocation score for each new pair.
 }
 \description{
-this is the max selection function
+This is the maximum selection function.
 }
 \examples{
 data("rawdata", package = "simKAP")
-selected <- select_max(allocation_score=allocation_national(rawdata,rawdata,rawdata),
-graft_number = 1);
+selected <- select_max(allocation_score = allocation_national(rawdata, rawdata, rawdata),
+                       graft_number = 1)
 }

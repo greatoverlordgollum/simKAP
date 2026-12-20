@@ -1,0 +1,16 @@
+/* Restore compact 2-column reference index layout */
+@media (min-width: 768px) {
+  .ref-index dl {
+    display: grid;
+    grid-template-columns: minmax(220px, 32%) 1fr;
+    column-gap: 1.5rem;
+    row-gap: 0.45rem;
+    align-items: baseline;
+  }
+
+  .ref-index dt,
+  .ref-index dd {
+    margin: 0;
+    padding: 0.2rem 0;
+  }
+}

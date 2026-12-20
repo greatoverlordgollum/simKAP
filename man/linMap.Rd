@@ -2,26 +2,25 @@
 % Please edit documentation in R/linMap.R
 \name{linMap}
 \alias{linMap}
-\title{proportion mapping function}
+\title{Proportion Mapping Function}
 \usage{
 linMap(x, from, to)
 }
 \arguments{
-\item{x}{this is the input score vector}
+\item{x}{A numeric vector; this is the input score vector.}
 
-\item{from}{a numerical value, this is the lower bound}
+\item{from}{A numerical value; this is the lower bound.}
 
-\item{to}{a numerical value, this is the upper bound}
+\item{to}{A numerical value; this is the upper bound.}
 }
 \value{
-another vector with percentage ranking score
+A numeric vector with percentage ranking scores.
 }
 \description{
-this is changing the score to percentage ranking
+This function changes the score to percentage ranking.
 }
 \examples{
 data("rawdata", package = "simKAP")
 
-
-new_score <- linMap(rawdata$recip_epts,1,100);
+new_score <- linMap(rawdata$recip_epts, 1, 100)
 }

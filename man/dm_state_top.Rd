@@ -2,7 +2,7 @@
 % Please edit documentation in R/selection0.R
 \name{dm_state_top}
 \alias{dm_state_top}
-\title{selection}
+\title{State Top-Matches Selection}
 \usage{
 dm_state_top(
   recip_matrix = NULL,
@@ -19,40 +19,41 @@ dm_state_top(
 )
 }
 \arguments{
-\item{recip_matrix}{a data.frame with recipient features, this is the input recipient matrix}
+\item{recip_matrix}{A \code{data.frame} with recipient features; this is the input recipient matrix.}
 
-\item{donor_matrix}{a data.frame with donor features, this is the input donor matrix}
+\item{donor_matrix}{A \code{data.frame} with donor features; this is the input donor matrix.}
 
-\item{allocation_score}{a vector, this is the score for each pair}
+\item{allocation_score}{A vector; this is the score for each pair.}
 
-\item{HLA}{a matrix, this is the calculated HLA mismatching counts matrix}
+\item{HLA}{A matrix; this is the calculated HLA mismatching counts matrix.}
 
-\item{graft_number}{a numerical value, this is the graft number}
+\item{graft_number}{A numerical value; this is the graft number.}
 
-\item{parameter_state_a}{an integer hyperparameter to tune}
+\item{parameter_state_a}{An integer hyperparameter to tune.}
 
-\item{parameter_state_b}{an integer hyperparameter to tune}
+\item{parameter_state_b}{An integer hyperparameter to tune.}
 
-\item{bloodgroup}{a boolean value, TRUE/FALSE, blood group indicator}
+\item{bloodgroup}{A boolean value (\code{TRUE}/\code{FALSE}); blood group indicator.}
 
-\item{age}{a boolean value, TRUE/FALSE, age indicator}
+\item{age}{A boolean value (\code{TRUE}/\code{FALSE}); age indicator.}
 
-\item{top_state_matches}{an integer, top match parameter}
+\item{top_state_matches}{An integer; top match parameter.}
 
-\item{parameter_state}{an integer, state parameter}
+\item{parameter_state}{An integer; state parameter.}
 }
 \value{
-a data.frame with matched recipient
+A \code{data.frame} with matched recipients.
 }
 \description{
-this is the sdm2
+Shared decision-making selection function for state allocation selecting from top matches.
 }
 \examples{
 data("newdata", package = "simKAP")
-HLA_matrix <- hla_match(raw_recip_matrix_subset, raw_donor_matrix[1,])
+HLA_matrix <- hla_match(raw_recip_matrix_subset, raw_donor_matrix[1, ])
 
-selected <- dm_state_top(raw_recip_matrix_subset,raw_donor_matrix[1,],
-allocation_score=allocation_national(raw_recip_matrix_subset,raw_donor_matrix[1,],HLA_matrix),
-HLA_matrix,1,1,1.5,1.5,15,10);
-
+selected <- dm_state_top(raw_recip_matrix_subset,
+                         raw_donor_matrix[1, ],
+                         allocation_score = allocation_national(raw_recip_matrix_subset, raw_donor_matrix[1, ], HLA_matrix),
+                         HLA_matrix,
+                         1, 1, 1.5, 1.5, 15, 10)
 }

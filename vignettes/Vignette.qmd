@@ -1,0 +1,302 @@
+---
+title: "simKAP: Simulation of the Kidney Allocation Process"
+format: 
+    html:
+        embed-resources: true
+author: 
+- name: Aniket Sinha
+  affiliation:
+      - School of Mathematics and Statistics, The University of Sydney, Australia
+      - Sydney Precision Data Science Centre, The University of Sydney, Australia
+vignette: >
+  %\VignetteIndexEntry{simKAP: Simulation of the Kidney Allocation Process}
+  %\VignetteEngine{quarto::html}
+  %\VignetteEncoding{UTF-8}
+---
+
+
+
+```{r}
+#| include: false
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  warning = FALSE,
+  message = FALSE,
+  comment = "#>"
+)
+```
+
+# Introduction
+
+`simKAP` is an R package for simulating the kidney allocation process to generate realistic recipient-donor pairs while accounting for **human intervention** and **dynamic waiting list modelling**.  
+This vignette walks through the implementation of this process using the **Australian recipient waiting list**, **Australian transplantation data**, and the **Australian kidney allocation algorithm**. Using this worked example, you will be able to customise the allocation process with your own functions, such as an alternative national allocation rule (see **Customisable Allocation Process**).
+
+# Loading Packages and Data
+
+First, install `simKAP` if it is not already installed:
+
+```{r}
+#| eval: false
+install.packages("simKAP")
+```
+
+Load `simKAP`:
+
+```{r}
+library(simKAP)
+```
+
+Next, load the example data sampled from the Australian kidney allocation database:
+
+```{r}
+# data("rawdata")
+# data("newdata")
+recip_sample_list <- readRDS("recip_sample_list.rds")
+# raw_donor_matrix$donor_rank <- rank(raw_donor_matrix[, "donor_kdri"]) / nrow(raw_donor_matrix)
+```
+
+The features required from the historical transplant data are listed below:
+
+```{r}
+#| echo: false
+donor_feature <- c(
+  "donor_source", "donor_state", "donor_blgroup",
+  "donor_a1", "donor_a2", "donor_b1", "donor_b2", "donor_dr1", "donor_dr2",
+  "donor_dq1", "donor_dq2", "donor_height",
+  "donor_weight", "donor_eth_code", "donor_eth_country",
+  "donor_eth", "donor_diabetes", "donor_hypertension",
+  "donor_smoker", "donor_id", "donor_death",
+  "donor_dcd", "donor_creatinine", "donor_age",
+  "donor_sex", "donor_kdri", "tx_date", "num_kidney"
+)
+
+recipient_feature <- c(
+  "recip_id", "recip_graftno", "recip_pra",
+  "recip_blgroup", "recip_a1", "recip_a2",
+  "recip_b1", "recip_b2", "recip_dr1",
+  "recip_dr2", "recip_dq1", "recip_dq2",
+  "recip_state_initial", "recip_state_current", "recip_age_rrtstart",
+  "recip_sex", "recip_eth_detailed", "recip_eth",
+  "recip_primrenal", "recip_biopsy", "recip_creatinine",
+  "recip_height", "recip_weight", "recip_smoker",
+  "recip_rrtstartdate", "recip_deathdate", "recip_state",
+  "recip_age", "recip_waittime", "recip_lung",
+  "recip_coronary", "recip_pvd", "recip_cvd",
+  "recip_diabetes", "recip_comorb_date", "recip_cancer",
+  "recip_liststartdate", "recip_waitstatus", "recip_listtime",
+  "recip_epts", "riskscore", "recip_algorithm",
+  "recip_id_original", "recip_original_listdate", "recip_original_rrtstartdate",
+  "recip_tx_date", "recip_birthdate", "pra_group",
+  "recip_age_group"
+)
+
+donor_explain <- c(
+  "Living donor or deceased donor (character)",
+  "State of the donor (character)",
+  "Blood group of the donor (character)",
+  "Donor HLA-A1 value (numeric)",
+  "Donor HLA-A2 value (numeric)",
+  "Donor HLA-B1 value (numeric)",
+  "Donor HLA-B2 value (numeric)",
+  "Donor HLA-DR1 value (numeric)",
+  "Donor HLA-DR2 value (numeric)",
+  "Donor HLA-DQ1 value (numeric)",
+  "Donor HLA-DQ2 value (numeric)",
+  "Height of the donor (numeric)",
+  "Weight of the donor (numeric)",
+  "Ethnicity code of the donor (numeric)",
+  "Country of the donor (character)",
+  "Ethnicity of the donor (character)",
+  "Diabetes status of the donor (character)",
+  "Hypertension status of the donor (character)",
+  "Whether the donor is a smoker (character)",
+  "ID of the donor (character)",
+  "Cause of death of the donor (character)",
+  "Whether the donor meets extended criteria (character)",
+  "Creatinine level of the donor (numeric)",
+  "Age of the donor (numeric)",
+  "Sex of the donor (character)",
+  "KDRI of the donor (numeric)",
+  "Donation date (Date object in R)",
+  "Number of kidneys (numeric)"
+)
+
+recipient_explain <- c(
+  "ID of the recipient (character)",
+  "Graft number for the recipient (numeric)",
+  "PRA level of the recipient (numeric)",
+  "Blood group of the recipient (character)",
+  "Recipient HLA-A1 value (numeric)",
+  "Recipient HLA-A2 value (numeric)",
+  "Recipient HLA-B1 value (numeric)",
+  "Recipient HLA-B2 value (numeric)",
+  "Recipient HLA-DR1 value (numeric)",
+  "Recipient HLA-DR2 value (numeric)",
+  "Recipient HLA-DQ1 value (numeric)",
+  "Recipient HLA-DQ2 value (numeric)",
+  "Initial state of the recipient (character)",
+  "Current state of the recipient (character)",
+  "Age of the recipient when dialysis first started (numeric)",
+  "Gender of the recipient (character)",
+  "Ethnicity of the recipient (character)",
+  "Ethnicity code of the recipient (numeric)",
+  "Primary renal disease of the recipient (character)",
+  "Whether a biopsy was performed for the recipient (character)",
+  "Creatinine level of the recipient (numeric)",
+  "Height of the recipient (numeric)",
+  "Weight of the recipient (numeric)",
+  "Whether the recipient is a smoker (character)",
+  "Dialysis start date (Date object in R)",
+  "Death date of the recipient (Date object in R)",
+  "State of the recipient (character)",
+  "Age of the recipient (numeric)",
+  "Waiting time of the recipient (numeric)",
+  "Lung disease status of the recipient (character)",
+  "Coronary disease status of the recipient (character)",
+  "PVD status of the recipient (character)",
+  "CVD status of the recipient (character)",
+  "Diabetes status of the recipient (character)",
+  "Recipient comorbidities date (Date object in R)",
+  "Cancer status of the recipient (character)",
+  "Date first added to the waiting list (Date object in R)",
+  "Status on the waiting list (character)",
+  "Listing time of the recipient (numeric)",
+  "EPTS of the recipient (numeric)",
+  "Risk score based on survival prediction of the recipient (numeric)",
+  "Original allocation algorithm of the recipient (character)",
+  "Original ID of the recipient (character)",
+  "Original date first added to the waiting list (Date object in R)",
+  "Original dialysis start date (Date object in R)",
+  "Transplant date (Date object in R)",
+  "Birth date (Date object in R)",
+  "PRA group (character)",
+  "Age group (character)"
+)
+
+donor_table <- cbind.data.frame(donor_feature, donor_explain)
+knitr::kable(donor_table, col.names = c("Donor Feature", "Description"))
+```
+
+```{r}
+#| echo: false
+recipient_table <- cbind.data.frame(recipient_feature, recipient_explain)
+knitr::kable(recipient_table, col.names = c("Recipient Feature", "Description"))
+```
+
+# Allocation Process under the Australian Kidney Allocation Algorithm
+
+The simulation is orchestrated by `run_simulation()`, which calls the component allocation, eligibility, selection, and waitlist functions internally. The example below shows how to run a simulation and configure its arguments:
+
+```{r}
+#| eval: false
+result <- simKAP::run_simulation(
+  recip_sample_list[[1]],
+  raw_donor_matrix,
+  algorithm_FUN = simKAP::allocation_national,
+  eligible_FUN = simKAP::selection_default,
+  matching_FUN = simKAP::dm_national_formula,
+  waitlist_FUN = simKAP::dynamic_waitlist,
+  state_algorithm = TRUE,
+  national_algorithm_threshold = 54000000,
+  state_algorithm_FUN = simKAP::australia_state_algorithm,
+  state_eligible_FUN = simKAP::australia_state_selection,
+  state_matching_FUN = simKAP::dm_state_formula,
+  eligible_arg = list(AB_priority = TRUE),
+  waitlist_arg = list(waitlist_Risk = FALSE),
+  resampleN = 1,
+  verbose = FALSE,
+  num_donor = 800,
+  num_recip = 300,
+  state_balance = TRUE,
+  dynamic_waitlist = TRUE,
+  National_II = TRUE,
+  is_parallel = FALSE,
+  ncores = 10
+)
+saveRDS(result, "simKAP_eval.rds")
+```
+
+1. `recip_sample_list` is a list of length 10 containing 10 recipient feature samples; we use the first sample as our recipient matrix:
+
+```{r}
+length(recip_sample_list)
+head(recip_sample_list[[1]])
+dim(recip_sample_list[[1]])
+```
+
+2. `raw_donor_matrix` is a donor matrix containing donor features:
+
+```{r}
+print("data structure/variables goes here")
+# head(raw_donor_matrix)
+# dim(raw_donor_matrix)
+```
+
+3. `algorithm_FUN` and `state_algorithm_FUN` implement the Australian national and state allocation algorithms; you can substitute your own functions here if you want to test a custom algorithm.
+
+4. `eligible_FUN` lets you customise the eligible recipient pool if you want to apply additional restrictions on recipient eligibility.
+
+The simulation returns a `list` of length 4 (you can inspect the saved result below):
+
+1. The matched recipients and donors dataset, including all **recipient features**, **donor features**, and **transplant matchability features**.
+2. All discarded donor kidneys along with their associated donor features.
+3. Kidneys allocated across different donor-recipient states to achieve state balance.
+4. The dynamic waiting list results corresponding to each recipient in the matched dataset.
+
+```{r}
+simKAP_eval <- readRDS("simKAP_eval.rds")
+length(simKAP_eval)
+dim(simKAP_eval[[1]])
+dim(simKAP_eval[[2]])
+dim(simKAP_eval[[3]])
+dim(simKAP_eval[[4]])
+```
+
+# Customisable Allocation Process
+
+This example demonstrates a simulation under the `CORisk` allocation algorithm with a threshold of `0.2`. Compared with the default configuration above, the main changes are in `eligible_FUN`, `matching_FUN`, `state_matching_FUN`, and `waitlist_FUN`. By using `select_max` and setting `dynamic_waitlist = FALSE`, dynamic waiting list updates and shared decision-making procedures are disabled. The threshold is passed via `eligible_arg = list(AB_priority = TRUE, threshold_number = 0.2)`.
+
+```{r}
+#| eval: false
+result_new <- simKAP::run_simulation(
+  recip_sample_list[[1]],
+  raw_donor_matrix,
+  algorithm_FUN = allocation_national,
+  eligible_FUN = selection_corisk,
+  matching_FUN = select_max,
+  state_algorithm = TRUE,
+  national_algorithm_threshold = 54000000,
+  state_algorithm_FUN = australia_state_algorithm,
+  state_eligible_FUN = australia_state_selection,
+  state_matching_FUN = select_max,
+  eligible_arg = list(AB_priority = TRUE, threshold_number = 0.2),
+  resampleN = 1,
+  verbose = FALSE,
+  num_donor = 800,
+  num_recip = 300,
+  state_balance = TRUE,
+  dynamic_waitlist = FALSE,
+  National_II = TRUE
+)
+saveRDS(result_new, "us0.2full.rds")
+```
+
+This returns a `list` of length 3:
+
+1. The matched recipients and donors dataset, including all **recipient features**, **donor features**, and **transplant matchability features**.
+2. All discarded donor kidneys along with their associated donor features.
+3. Kidneys allocated across different donor-recipient states to achieve state balance.
+
+```{r}
+us0.2 <- readRDS("us0.2full.rds")
+length(us0.2)
+dim(us0.2[[1]])
+dim(us0.2[[2]])
+dim(us0.2[[3]])
+```
+
+# Session Info
+
+```{r}
+sessionInfo("simKAP")
+```

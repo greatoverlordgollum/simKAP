@@ -2,26 +2,26 @@
 % Please edit documentation in R/state_algorithm0.R
 \name{state_balance}
 \alias{state_balance}
-\title{state balance function}
+\title{State Balance Function}
 \usage{
 state_balance(SimResults, recip_matrix = NULL, donor_matrix = NULL)
 }
 \arguments{
-\item{SimResults}{a data.frame, this is the current simulation results}
+\item{SimResults}{A \code{data.frame}; this is the current simulation results.}
 
-\item{recip_matrix}{a data.frame, this is the recipient matrix}
+\item{recip_matrix}{A \code{data.frame}; this is the recipient matrix.}
 
-\item{donor_matrix}{a data.frame, this is the donor vector}
+\item{donor_matrix}{A \code{data.frame}; this is the donor vector or single-row matrix.}
 }
 \value{
-a vector, which contains all the kidneys allocated to another state
+A vector containing all kidneys allocated to another state.
 }
 \description{
-this is the function to obtain the number of kidneys allocated to another state
+This function calculates the number of kidneys allocated to another state.
 }
 \examples{
 data("rawdata", package = "simKAP")
 data("newdata", package = "simKAP")
 
-state_balance <- state_balance(rawdata,raw_recip_matrix_subset,raw_donor_matrix[1,]);
+state_balance <- state_balance(rawdata, raw_recip_matrix_subset, raw_donor_matrix[1, ])
 }

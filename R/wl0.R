@@ -1,23 +1,27 @@
-#' wl function
+#' Waitlist Function
 #'
-#' this is the dynamic wl function
-#' @param yearly_scale_in a numeirc vector between 0 and 1, this is the input yearly scale rate
-#' @param yearly_scale_out a numeirc vector between 0 and 1, this is the input yearly scale rate
-#' @param rate_in a numeirc value between 0 and 1, this is the rate
-#' @param rate_out a numeirc value between 0 and 1, this is the rate
-#' @param donor_matrix a data.frame, this is the input donor matrix
-#' @param IN a boolean value, TRUE/FALSE, whether to use the user defined rate_in or not
-#' @param OUT a boolean value, TRUE/FALSE, whether to use the user defined rate_out or not
-#' @param waitlist_Risk a boolean value, TRUE/FALSE, whether to have this or not
+#' This is the dynamic waitlist function.
+#' @param yearly_scale_in A numeric vector between 0 and 1; this is the input yearly scale rate.
+#' @param yearly_scale_out A numeric vector between 0 and 1; this is the input yearly scale rate.
+#' @param rate_in A numeric value between 0 and 1; this is the rate.
+#' @param rate_out A numeric value between 0 and 1; this is the rate.
+#' @param donor_matrix A `data.frame`; this is the input donor matrix.
+#' @param IN A boolean value (`TRUE`/`FALSE`); whether to use the user-defined `rate_in` or not.
+#' @param OUT A boolean value (`TRUE`/`FALSE`); whether to use the user-defined `rate_out` or not.
+#' @param waitlist_Risk A boolean value (`TRUE`/`FALSE`); whether to include waitlist risk or not.
 #'
-#' @return wl data which is a matrix for all recipients on the waiting list
+#' @return A `data.frame` or matrix for all recipients on the waiting list.
 #'
 #' @examples
 #' data("rawdata", package = "simKAP")
 #'
-#'
-#' wl <- dynamic_waitlist(rawdata,yearly_scale_in = NULL,yearly_scale_out = NULL,rate_in = 0.7,
-#' IN= TRUE, rate_out = 0.4,waitlist_Risk = TRUE);
+#' wl <- dynamic_waitlist(rawdata,
+#'                        yearly_scale_in = NULL,
+#'                        yearly_scale_out = NULL,
+#'                        rate_in = 0.7,
+#'                        IN = TRUE,
+#'                        rate_out = 0.4,
+#'                        waitlist_Risk = TRUE)
 #'
 #' @import stats
 #'

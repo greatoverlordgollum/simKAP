@@ -2,7 +2,7 @@
 % Please edit documentation in R/pool0.R
 \name{selection_irisk}
 \alias{selection_irisk}
-\title{au_slicingwindow_selection_pool (updated recip epts for the new tx_date)}
+\title{Australian Threshold-Matching Selection Pool}
 \usage{
 selection_irisk(
   recip_matrix,
@@ -14,29 +14,33 @@ selection_irisk(
 )
 }
 \arguments{
-\item{recip_matrix}{a data.frame, this is the input recipient matrix}
+\item{recip_matrix}{A \code{data.frame}; this is the input recipient matrix.}
 
-\item{donor_matrix}{a data.frame, this is the input donor matrix}
+\item{donor_matrix}{A \code{data.frame}; this is the input donor matrix.}
 
-\item{threshold_number}{a numerical value between 0 and 1, this is the threshold number we would like to use for matching}
+\item{threshold_number}{A numerical value between 0 and 1; this is the threshold number used for matching.}
 
-\item{whichdonor}{a categorical donor id, this is the incoming kidney from one donor}
+\item{whichdonor}{A categorical donor ID; this is the incoming kidney from one donor.}
 
-\item{bloodGroup_strict_match}{a boolean value, TRUE/FALSE, this is to define whether we want the strict match for bloodgroup or not}
+\item{bloodGroup_strict_match}{A boolean value (\code{TRUE}/\code{FALSE}); defines whether strict matching for blood group is required.}
 
-\item{AB_priority}{a boolean value, TRUE/FALSE, this is to define whether AB group can get from other blood group or not}
+\item{AB_priority}{A boolean value (\code{TRUE}/\code{FALSE}); defines whether blood group AB recipients can receive from other blood groups.}
 }
 \value{
-a data.frame contains eligible recipients
+A \code{data.frame} containing eligible recipients.
 }
 \description{
-this is the au with threshold matching selection pool
+This is the Australian recipient pool with selection based on threshold matching.
 }
 \examples{
 data("rawdata", package = "simKAP")
-rawdata$donor_rank = rank(rawdata[,'donor_kdri']) / nrow(rawdata)
+rawdata$donor_rank <- rank(rawdata[, "donor_kdri"]) / nrow(rawdata)
 
-rawdata$recip_tx_date=rawdata$tx_date
-selectionpool1.1 <- selection_irisk(rawdata,rawdata,threshold_number = 0.1,
-whichdonor=1,bloodGroup_strict_match = TRUE,AB_priority = TRUE);
+rawdata$recip_tx_date <- rawdata$tx_date
+selectionpool1.1 <- selection_irisk(rawdata,
+                                    rawdata,
+                                    threshold_number = 0.1,
+                                    whichdonor = 1,
+                                    bloodGroup_strict_match = TRUE,
+                                    AB_priority = TRUE)
 }

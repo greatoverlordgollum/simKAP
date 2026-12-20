@@ -2,7 +2,7 @@
 % Please edit documentation in R/state_algorithm0.R
 \name{australia_state_selection}
 \alias{australia_state_selection}
-\title{Australia_state_selectionpool}
+\title{Australian State Selection Pool}
 \usage{
 australia_state_selection(
   recip_matrix,
@@ -12,22 +12,24 @@ australia_state_selection(
 )
 }
 \arguments{
-\item{recip_matrix}{a data.frame with recipient features, this is the input recipient matrix}
+\item{recip_matrix}{A \code{data.frame} with recipient features; this is the input recipient matrix.}
 
-\item{donor_matrix}{a data.frame with recipient features, this is the input donor matrix}
+\item{donor_matrix}{A \code{data.frame} with donor features; this is the input donor matrix.}
 
-\item{whichdonor}{a categorical donor id, this is the incoming kidney from one donor}
+\item{whichdonor}{A categorical donor ID; this is the incoming kidney from one donor.}
 
-\item{bloodGroup_strict_match}{a boolean value, TRUE/FALSE, this is to define whether we want the strict match for bloodgroup or not}
+\item{bloodGroup_strict_match}{A boolean value (\code{TRUE}/\code{FALSE}); defines whether strict matching for blood group is required.}
 }
 \value{
-a data.frame representing recipient pool under the state allocation tule
+A \code{data.frame} representing the eligible recipient pool under the state allocation rule.
 }
 \description{
-Australia_state_selectionpool
+Selects eligible recipients under the Australian state-level allocation rule.
 }
 \examples{
 data("rawdata", package = "simKAP")
-state_pool <- australia_state_selection(rawdata,rawdata,"D948826",
-bloodGroup_strict_match = TRUE);
+state_pool <- australia_state_selection(rawdata,
+                                        rawdata,
+                                        "D948826",
+                                        bloodGroup_strict_match = TRUE)
 }
